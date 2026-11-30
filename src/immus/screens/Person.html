@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Immus — Paolo's profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Baloo 2',system-ui,sans-serif;color:#1D1A16}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit;}
+.scroll::-webkit-scrollbar{display:none}
+.press{transition:transform .15s ease,background .25s ease,color .25s ease}
+.press:active{transform:scale(.96)}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.rise2{animation:rise .5s .12s cubic-bezier(.2,.8,.2,1) both}
+.rise3{animation:rise .5s .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.orbit{animation:orbit 14s linear infinite;transform-origin:50% 50%}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.burst span{position:absolute;width:10px;height:10px;border-radius:50%;animation:burst .7s ease-out both}
+@keyframes burst{from{transform:translate(0,0) scale(1);opacity:1}to{opacity:0}}
+@keyframes b1{to{transform:translate(-60px,-40px);opacity:0}}@keyframes b2{to{transform:translate(55px,-45px);opacity:0}}@keyframes b3{to{transform:translate(-40px,30px);opacity:0}}@keyframes b4{to{transform:translate(50px,35px);opacity:0}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#FCF8F1;position:relative;overflow:hidden;display:flex;flex-direction:column">
+  <div class="scroll" style="flex:1;overflow-y:auto;padding:54px 20px 120px;display:flex;flex-direction:column;gap:20px">
+    <a href="Chat.dc.html" aria-label="Back" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-left:-8px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+
+    <div class="rise" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+      <div style="position:relative;width:150px;height:150px">
+        <div class="orbit" style="position:absolute;inset:0" aria-hidden="true">
+          <img src="immus/star.png" alt="" style="position:absolute;left:108px;top:0;width:40px;height:40px;object-fit:contain">
+          <img src="immus/sparkle.png" alt="" style="position:absolute;left:0;top:104px;width:34px;height:34px;object-fit:contain">
+        </div>
+        <div style="position:absolute;left:25px;top:25px;width:100px;height:100px;border-radius:50%;background:#FDE6D2;color:#8A3B00;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:42px;border:4px solid #fff;box-shadow:0 6px 20px rgba(29,26,22,.08)">P</div>
+      </div>
+      <h1 style="margin:4px 0 0;font-size:28px;font-weight:800;line-height:1">Paolo V.</h1>
+      <div style="font-size:15px;color:#6B6459">Barranquilla, CO → Lincoln Park, Chicago · 1 year</div>
+    </div>
+
+    <div class="rise2" style="background:#FDE6D2;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="immus/sun.png" alt="" style="width:32px;height:32px;object-fit:contain;display:block;">
+        <div style="font-weight:800;font-size:17px;color:#5A2A00">Why I think you’d click</div>
+      </div>
+      <sc-for list="{{reasons}}" as="r" hint-placeholder-count="3">
+        <div style="display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:10px 12px 8px">
+          <span style="width:28px;height:28px;border-radius:50%;background:{{r.bg}};flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:{{r.ink}}">{{r.n}}</span>
+          <span style="font-size:15px;line-height:1.35">{{r.text}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="rise3" style="display:flex;flex-direction:column;gap:10px">
+      <h2 style="margin:0;font-size:20px;font-weight:800">He can help you with</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="background:#CDE0F4;color:#003C8C;border-radius:999px;padding:6px 14px 4px;font-weight:700;font-size:14px">Housing · lived it</span>
+        <span style="background:#CDE0F4;color:#003C8C;border-radius:999px;padding:6px 14px 4px;font-weight:700;font-size:14px">Opening a bank account</span>
+        <span style="background:#FCC8E9;color:#8A006B;border-radius:999px;padding:6px 14px 4px;font-weight:700;font-size:14px">Lincoln Park</span>
+        <span style="background:#CDE0F4;color:#003C8C;border-radius:999px;padding:6px 14px 4px;font-weight:700;font-size:14px">First winter</span>
+      </div>
+    </div>
+
+    <div class="rise3" style="background:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(29,26,22,.05)">
+      <div style="font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6B6459">His tip on housing</div>
+      <div style="font-size:16px;line-height:1.4">“A guarantor service saved me. Ask the leasing office if they accept one before you visit — most in Lincoln Park do.”</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 30px;background:linear-gradient(to top,#FCF8F1 70%,rgba(252,248,241,0));display:flex;gap:10px">
+    <a href="Chat.dc.html" class="press" style="flex:1;border:2px solid #1D1A16;border-radius:999px;padding:14px 16px 12px;text-align:center;font-weight:700;font-size:16px;min-height:52px">Message</a>
+    <button type="button" class="press" onClick="{{connect}}" style="flex:1;position:relative;border:0;cursor:pointer;font-family:inherit;border-radius:999px;padding:14px 16px 12px;font-weight:700;font-size:16px;min-height:52px;background:{{cBg}};color:{{cInk}}">
+      <sc-if value="{{connected}}" hint-placeholder-val="{{ false }}">
+        <span class="burst" aria-hidden="true" style="position:absolute;left:50%;top:50%">
+          <span style="background:#FF8418;animation-name:b1"></span><span style="background:#FF3FD3;animation-name:b2"></span><span style="background:#2B8CFF;animation-name:b3"></span><span style="background:#FF8418;animation-name:b4"></span>
+        </span>
+      </sc-if>
+      <span class="{{labelClass}}" style="display:inline-block">{{cLabel}}</span>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { connected: false }; }
+  renderVals() {
+    const c = this.state.connected;
+    return {
+      reasons: [
+        { n: '1', bg: '#CDE0F4', ink: '#003C8C', text: 'He rented with a foreign bank statement — the step you’re on right now.' },
+        { n: '2', bg: '#FCC8E9', ink: '#8A006B', text: 'He lives in Lincoln Park, your top neighborhood match.' },
+        { n: '3', bg: '#FDE6D2', ink: '#8A3B00', text: 'Moved for a Master’s from Latin America, like you.' }
+      ],
+      connected: c,
+      labelClass: c ? 'pop' : '',
+      cLabel: c ? 'Request sent' : 'Connect',
+      cBg: c ? '#1D1A16' : '#FF8418',
+      cInk: c ? '#fff' : '#1D1A16',
+      connect: () => this.setState({ connected: !c })
+    };
+  }
+}
+</script>
+</body>
+</html>

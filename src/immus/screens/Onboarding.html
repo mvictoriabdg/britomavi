@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Immus — Onboarding</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Baloo 2',system-ui,sans-serif;color:#1D1A16}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit;}
+.scroll::-webkit-scrollbar{display:none}
+.enter{animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateX(24px)}}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.press{transition:transform .15s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.press:active{transform:scale(.95)}
+.ready{animation:ready .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes ready{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.bar{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.f1{animation:f1 3.4s ease-in-out infinite}
+.f2{animation:f2 3s ease-in-out .4s infinite}
+.f3{animation:f3 3.8s ease-in-out .8s infinite}
+@keyframes f1{50%{transform:translateY(-8px) rotate(-8deg)}}
+@keyframes f2{50%{transform:translateY(-6px) rotate(10deg)}}
+@keyframes f3{50%{transform:translateY(-10px) rotate(-6deg)}}
+.flyL{animation:flyL .7s .15s cubic-bezier(.3,1.4,.5,1) both}
+.flyR{animation:flyR .7s .3s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes flyL{from{opacity:0;transform:translate(-80px,40px) rotate(-60deg) scale(.4)}}
+@keyframes flyR{from{opacity:0;transform:translate(80px,40px) rotate(60deg) scale(.4)}}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.pop2{animation:pop .45s .15s cubic-bezier(.3,1.6,.5,1) both}
+.pop3{animation:pop .45s .3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+.sheet{animation:sheet .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sheet{from{transform:translateY(100%)}}
+.scrim{animation:scrim .25s ease both}
+@keyframes scrim{from{opacity:0}}
+.dot{width:7px;height:7px;border-radius:50%;background:#8A3B00;display:inline-block;animation:dot 1s infinite}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.field{width:100%;border:0;border-bottom:2px solid #CFC8BD;background:transparent;font-size:18px;padding:6px 0 4px;outline:none;color:#1D1A16;transition:border-color .2s ease}
+.field:focus{border-bottom-color:#FF8418}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#FCF8F1;position:relative;overflow:hidden;display:flex;flex-direction:column">
+  <sc-if value="{{s.s0}}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;background:#FF8418;display:flex;flex-direction:column;align-items:center;padding:110px 32px 40px">
+      <div style="position:relative;width:260px;height:180px">
+        <img class="f1" src="immus/star.png" alt="" style="position:absolute;left:10px;top:20px;width:100px;height:100px;object-fit:contain">
+        <img class="f2" src="immus/sun.png" alt="" style="position:absolute;left:150px;top:0;width:96px;height:96px;object-fit:contain">
+        <img class="f3" src="immus/sparkle.png" alt="" style="position:absolute;left:96px;top:96px;width:82px;height:82px;object-fit:contain">
+      </div>
+      <div style="font-size:84px;font-weight:800;line-height:1;letter-spacing:-.02em;margin-top:12px">immus</div>
+      <div style="font-size:18px;font-weight:600;margin-top:6px;text-align:center">Helping you feel at home in the U.S.</div>
+      <div style="flex:1"></div>
+      <div style="width:100%;display:flex;flex-direction:column;gap:12px">
+        <button type="button" class="press" onClick="{{next}}" style="border:0;cursor:pointer;background:#fff;color:#1D1A16;border-radius:999px;height:56px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:16px;line-height:1;letter-spacing:.04em">
+          <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          CONTINUE WITH GOOGLE</button>
+        <button type="button" class="press" onClick="{{next}}" style="border:0;cursor:pointer;background:#fff;color:#1D1A16;border-radius:999px;height:56px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:16px;line-height:1;letter-spacing:.04em">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1D1A16" d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.43-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+          CONTINUE WITH APPLE</button>
+        <button type="button" class="press" onClick="{{next}}" style="border:0;cursor:pointer;background:#1460C8;color:#fff;border-radius:999px;height:56px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:16px;line-height:1;letter-spacing:.04em">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1460C8" d="M13.4 24v-8.6h2.9l.45-3.4H13.4V9.85c0-.98.27-1.65 1.68-1.65h1.8V5.17a24 24 0 00-2.62-.13c-2.6 0-4.37 1.58-4.37 4.48V12H7v3.4h2.9V24z"/></svg>
+          CONTINUE WITH FACEBOOK</button>
+      </div>
+      <div style="font-size:14px;font-weight:600;text-align:center;margin-top:18px;line-height:1.35">By signing up, you agree to our <a href="#" style="text-decoration:underline">Terms</a>. See how we use your data in our <a href="#" style="text-decoration:underline">Privacy Policy</a>.</div>
+    </div>
+  </sc-if>
+  <sc-if value="{{s.s1}}" hint-placeholder-val="{{ false }}">
+    <div class="enter" style="flex:1;display:flex;flex-direction:column;padding:70px 24px 40px;gap:20px">
+      <div style="position:relative;height:210px">
+        <div style="position:absolute;left:60px;top:20px;width:220px;height:180px;border-radius:50%;background:#FDE6D2"></div>
+        <img class="f1" src="immus/star.png" alt="" style="position:absolute;left:40px;top:0;width:120px;height:120px;object-fit:contain">
+        <img class="f2" src="immus/sun.png" alt="" style="position:absolute;left:210px;top:50px;width:100px;height:100px;object-fit:contain">
+        <img class="f3" src="immus/sparkle.png" alt="" style="position:absolute;left:100px;top:100px;width:104px;height:104px;object-fit:contain">
+      </div>
+      <h1 style="margin:0;font-size:36px;font-weight:800;line-height:1">Welcome!</h1>
+      <div style="display:flex;gap:10px;align-items:flex-end">
+        <img src="immus/sun.png" alt="" style="width:36px;height:36px;object-fit:contain;flex:none">
+        <div style="background:#fff;border-radius:20px 20px 20px 6px;padding:10px 14px 8px;font-size:16px;line-height:1.35;box-shadow:0 2px 10px rgba(29,26,22,.06)">Hi! I’m your Immus guide. Three quick parts and you’re in — about 3 minutes.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <sc-for list="{{phaseList}}" as="p" hint-placeholder-count="3">
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <span style="width:34px;height:34px;border-radius:50%;border:2px solid #FF8418;background:{{p.dotBg}};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#8A3B00">{{p.n}}</span>
+              <span style="width:2px;height:22px;background:{{p.line}}"></span>
+            </div>
+            <div style="padding-top:2px"><div style="font-weight:700;font-size:17px;line-height:1.1">{{p.label}}</div><div style="font-size:14px;color:#6B6459">{{p.desc}}</div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:1"></div>
+      <button type="button" class="press" onClick="{{next}}" style="border:0;cursor:pointer;background:#1D1A16;color:#fff;border-radius:999px;min-height:56px;font-weight:700;font-size:16px;letter-spacing:.04em">LET’S START</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{chrome}}" hint-placeholder-val="{{ false }}">
+    <div style="padding:58px 20px 0;display:flex;align-items:flex-start;gap:8px">
+      <button type="button" onClick="{{back}}" aria-label="Back" style="width:40px;height:40px;margin:-10px 0 0 -10px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+        <sc-for list="{{phaseList}}" as="p" hint-placeholder-count="3">
+          <div>
+            <div style="height:6px;border-radius:3px;background:#E7DFD3;overflow:hidden"><div class="bar" style="height:6px;border-radius:3px;background:#FF8418;width:{{p.fill}}"></div></div>
+            <div style="font-size:12px;font-weight:700;margin-top:4px;color:{{p.labelInk}}">{{p.label}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <div class="scroll" style="flex:1;overflow-y:auto;display:{{bodyDisplay}};flex-direction:column">
+    <sc-if value="{{hasHeader}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:22px 24px 0;display:flex;flex-direction:column;gap:12px">
+        <h1 style="margin:0;font-size:30px;font-weight:800;line-height:1.05">{{title}}</h1>
+        <div style="display:flex;gap:10px;align-items:flex-end">
+          <img src="immus/sun.png" alt="" style="width:32px;height:32px;object-fit:contain;flex:none">
+          <div style="background:#fff;border-radius:18px 18px 18px 6px;padding:8px 14px 6px;font-size:15px;line-height:1.35;box-shadow:0 2px 10px rgba(29,26,22,.06)">{{guide}}</div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{s.s2}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:28px 24px">
+        <label style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;color:#6B6459">First name</span>
+          <input class="field" type="text" value="{{name}}" onChange="{{onName}}" placeholder="Your first name" autocomplete="given-name">
+        </label>
+      </div>
+    </sc-if>
+    <sc-if value="{{isPlace}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:28px 24px;position:relative">
+        <label style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;color:#6B6459">City</span>
+          <input class="field" type="text" value="{{placeQ}}" onChange="{{onPlace}}" placeholder="Start typing a city">
+        </label>
+        <sc-if value="{{showSugg}}" hint-placeholder-val="{{ false }}">
+          <div class="fade" style="margin-top:6px;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(29,26,22,.10);overflow:hidden">
+            <sc-for list="{{sugg}}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{o.pick}}" style="width:100%;border:0;background:transparent;cursor:pointer;text-align:left;padding:12px 16px 10px;font-size:16px;min-height:48px;color:#1D1A16;border-bottom:1px solid #F2ECE2">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{placeChosen}}" hint-placeholder-val="{{ false }}">
+          <div class="pop" style="margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:{{placeChipBg}};color:{{placeChipInk}};border-radius:999px;height:34px;padding:0 14px;line-height:1;font-weight:700;font-size:14px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{placeNote}}
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{s.s4}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:24px 20px;display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{langs}}" as="l" hint-placeholder-count="1">
+          <div class="fade" style="background:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 10px rgba(29,26,22,.05)">
+            <label style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;color:#6B6459">Language</span>
+              <span style="position:relative;display:block">
+                <select onChange="{{l.onLang}}" value="{{l.lang}}" style="appearance:none;-webkit-appearance:none;width:100%;border:0;border-bottom:2px solid #CFC8BD;border-radius:0;background:transparent;font-size:18px;font-weight:600;padding:6px 28px 4px 0;color:#1D1A16;outline:none;cursor:pointer">
+                  <option value="">Choose a language</option><option>Portuguese (Brazil)</option><option>Portuguese (Portugal)</option><option>English</option><option>Spanish</option><option>French</option><option>Italian</option><option>Mandarin</option><option>Hindi</option>
+                </select>
+                <svg width="14" height="14" viewBox="0 0 24 24" style="position:absolute;right:4px;top:50%;margin-top:-7px;pointer-events:none" aria-hidden="true"><path d="M4 8h16l-8 9z" fill="#6B6459"/></svg>
+              </span>
+            </label>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:14px;color:#6B6459">Fluency</span>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+                <sc-for list="{{l.levels}}" as="v" hint-placeholder-count="4">
+                  <button type="button" class="press" onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" style="border:2px solid {{v.border}};cursor:pointer;border-radius:999px;height:44px;padding:0 12px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;line-height:1;background:{{v.bg}};color:{{v.ink}}">{{v.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+            <button type="button" onClick="{{l.makePrimary}}" role="switch" aria-checked="{{l.primaryPressed}}" style="border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;gap:12px;min-height:44px;text-align:left">
+              <span style="position:relative;width:48px;height:28px;border-radius:999px;background:{{l.trackBg}};transition:background .2s ease;flex:none">
+                <span style="position:absolute;top:3px;left:{{l.knobLeft}};width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(29,26,22,.25);transition:left .25s cubic-bezier(.3,1.4,.5,1)"></span>
+              </span>
+              <span style="font-weight:700;font-size:16px;line-height:1;color:#1D1A16">Primary language</span>
+            </button>
+          </div>
+        </sc-for>
+        <button type="button" class="press" onClick="{{addLang}}" style="border:2px solid #1D1A16;background:transparent;cursor:pointer;border-radius:999px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;line-height:1;letter-spacing:.04em;color:#1D1A16">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ADD ANOTHER LANGUAGE
+        </button>
+      </div>
+    </sc-if>
+    <sc-if value="{{s.s5}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:28px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+        <sc-if value="{{noPhoto}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="press" onClick="{{openSheet}}" aria-label="Add a photo" style="width:180px;height:180px;border-radius:32px;border:3px dashed #CFC8BD;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#6B6459;font-weight:700;font-size:15px">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add photo
+          </button>
+        </sc-if>
+        <sc-if value="{{photo}}" hint-placeholder-val="{{ false }}">
+          <div class="pop" style="width:180px;height:180px;border-radius:50%;border:6px solid #FF8418;background:linear-gradient(160deg,#FDE6D2,#FFB27A);display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#8A3B00">{{initial}}</div>
+          <button type="button" onClick="{{openSheet}}" style="border:0;background:transparent;cursor:pointer;font-weight:700;font-size:15px;color:#8A3B00;padding:8px 0;min-height:44px">Change photo</button>
+        </sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{s.s6}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:24px 24px 32px;display:flex;flex-direction:column;gap:18px;flex:1">
+        <div style="position:relative;height:250px">
+          <div class="pop" style="position:absolute;left:70px;top:10px;width:220px;height:220px;border-radius:50%;border:8px solid #FF8418;background:linear-gradient(160deg,#FDE6D2,#FFB27A);display:flex;align-items:center;justify-content:center;font-size:88px;font-weight:800;color:#8A3B00">{{initial}}</div>
+          <img class="flyL" src="immus/sun.png" alt="" style="position:absolute;left:10px;top:24px;width:96px;height:96px;object-fit:contain">
+          <img class="flyR" src="immus/star.png" alt="" style="position:absolute;left:236px;top:150px;width:110px;height:110px;object-fit:contain">
+        </div>
+        <h1 style="margin:0;font-size:34px;font-weight:800;line-height:1">You look great, {{name}}!</h1>
+        <div style="font-size:17px;line-height:1.4;color:#4A443B">That’s the “you” part done. Next, tell me about your move.</div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{phaseList}}" as="p" hint-placeholder-count="3">
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <span class="{{p.popClass}}" style="width:30px;height:30px;border-radius:50%;border:2px solid #FF8418;background:{{p.dotBg}};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#8A3B00">{{p.mark}}</span>
+                <span style="width:2px;height:16px;background:{{p.line}}"></span>
+              </div>
+              <div style="font-weight:700;font-size:16px;padding-top:2px">{{p.label}}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:1"></div>
+        <button type="button" class="press" onClick="{{next}}" style="border:0;cursor:pointer;background:#1D1A16;color:#fff;border-radius:999px;min-height:56px;font-weight:700;font-size:16px;letter-spacing:.04em">NEXT: YOUR MOVE</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{s.s8}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:24px 24px;display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{whyChips}}" as="c" hint-placeholder-count="8">
+          <button type="button" class="press" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="border:2px solid #1D1A16;cursor:pointer;border-radius:999px;height:44px;padding:0 16px;display:inline-flex;align-items:center;line-height:1;font-weight:600;font-size:16px;background:{{c.bg}};color:{{c.ink}}">{{c.label}}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{s.s9}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:24px 24px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <sc-for list="{{worryChips}}" as="c" hint-placeholder-count="8">
+            <button type="button" class="press" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="border:2px solid {{c.border}};cursor:pointer;border-radius:999px;height:44px;padding:0 14px;display:inline-flex;align-items:center;line-height:1;font-weight:600;font-size:15px;background:{{c.bg}};color:{{c.ink}}">{{c.label}}</button>
+          </sc-for>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:14px;color:#6B6459">Or tell me in your own words</span>
+          <textarea rows="3" placeholder="I’m nervous about…" style="border:2px solid #E7DFD3;border-radius:16px;background:#fff;padding:10px 12px;font-size:16px;resize:none;outline:none;color:#1D1A16"></textarea>
+        </label>
+      </div>
+    </sc-if>
+    <sc-if value="{{s.s10}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:14px">
+        <div style="background:#fff;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(29,26,22,.05)">
+          <div style="flex:1"><div style="font-weight:800;font-size:16px">{{verifyLabel}}</div><div style="font-size:13px;color:#6B6459">Verified members get matched first</div></div>
+          <div style="display:flex;gap:4px">
+            <sc-for list="{{verifyDots}}" as="d" hint-placeholder-count="3"><span class="bar" style="width:22px;height:8px;border-radius:4px;background:{{d.bg}}"></span></sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+          <label style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#6B6459">Last name</span><input class="field" type="text" value="{{lastName}}" onChange="{{onLast}}" style="font-size:16px"></label>
+          <label style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#6B6459">Date of birth</span><input class="field" type="text" value="{{dob}}" onChange="{{onDob}}" placeholder="mm/dd/yyyy" style="font-size:16px"></label>
+        </div>
+        <div style="font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6B6459;margin-top:4px">Add at least one</div>
+        <sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+          <div style="background:#fff;border-radius:20px;border:2px solid {{m.border}};overflow:hidden">
+            <button type="button" onClick="{{m.toggle}}" aria-expanded="{{m.open}}" style="width:100%;border:0;background:transparent;cursor:pointer;text-align:left;padding:12px 14px;display:flex;align-items:center;gap:12px;min-height:56px;color:#1D1A16">
+              <span style="width:34px;height:34px;border-radius:50%;background:{{m.iconBg}};color:{{m.iconInk}};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none">{{m.badge}}</span>
+              <span style="flex:1"><span style="display:block;font-weight:700;font-size:16px">{{m.label}}</span><span style="display:block;font-size:13px;color:#6B6459">{{m.hint}}</span></span>
+              <span style="font-weight:700;font-size:13px;color:{{m.statusInk}}">{{m.status}}</span>
+            </button>
+            <sc-if value="{{m.open}}" hint-placeholder-val="{{ false }}">
+              <div class="fade" style="padding:0 14px 14px">
+                <input class="field" type="text" value="{{m.value}}" onChange="{{m.onChange}}" placeholder="{{m.placeholder}}" aria-label="{{m.label}}" style="font-size:16px">
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{s.s11}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:20px 24px 32px;display:flex;flex-direction:column;gap:16px;flex:1">
+        <img class="f2" src="immus/sun.png" alt="" style="width:120px;height:120px;object-fit:contain;align-self:center">
+        <h1 style="margin:0;font-size:32px;font-weight:800;line-height:1.05">Last, but not least: meet your guide</h1>
+        <div style="font-size:17px;line-height:1.4;color:#4A443B">Ask me anything about your move. I already know you’re heading to {{to}}, so I’ll start there.</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="pop" style="display:flex;gap:12px;align-items:center;background:#CDE0F4;border-radius:18px;padding:10px 14px"><img src="immus/star.png" alt="" style="width:40px;height:40px;object-fit:contain"><div><div style="font-weight:800;color:#003C8C">Learn</div><div style="font-size:14px;color:#003C8C">What nobody tells you before you move</div></div></div>
+          <div class="pop2" style="display:flex;gap:12px;align-items:center;background:#FCC8E9;border-radius:18px;padding:10px 14px"><img src="immus/sparkle.png" alt="" style="width:40px;height:40px;object-fit:contain"><div><div style="font-weight:800;color:#8A006B">Explore</div><div style="font-size:14px;color:#8A006B">Your new city, through locals’ eyes</div></div></div>
+          <div class="pop3" style="display:flex;gap:12px;align-items:center;background:#FDE6D2;border-radius:18px;padding:10px 14px"><img src="immus/sun.png" alt="" style="width:40px;height:40px;object-fit:contain"><div><div style="font-weight:800;color:#8A3B00">Meet</div><div style="font-size:14px;color:#8A3B00">People who’ve lived what you’re about to</div></div></div>
+        </div>
+        <div style="flex:1"></div>
+        <button type="button" class="press" onClick="{{next}}" style="border:0;cursor:pointer;background:#1D1A16;color:#fff;border-radius:999px;min-height:56px;font-weight:700;font-size:16px;letter-spacing:.04em">NICE TO MEET YOU</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{s.s12}}" hint-placeholder-val="{{ false }}">
+      <div class="enter" style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:12px">
+        <div style="background:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-weight:800;font-size:17px">Your privacy</div>
+          <div style="font-size:15px;line-height:1.4">Members see only what’s on your profile. Verification details are never shown. Your guide uses your answers to personalize Immus, and you can change them anytime.</div>
+          <a href="#" style="font-weight:700;font-size:14px;color:#8A3B00;text-decoration:underline">Read the full Privacy Notice</a>
+        </div>
+        <div style="background:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-weight:800;font-size:17px">How we treat each other</div>
+          <div style="font-size:15px;line-height:1.4">Immus is a safe space. No discrimination based on race, ethnicity, gender, sexual orientation, religion, nationality or anything else. Help the way you’d want to be helped.</div>
+          <a href="#" style="font-weight:700;font-size:14px;color:#8A3B00;text-decoration:underline">Read the Community Guidelines</a>
+        </div>
+        <label style="display:flex;gap:12px;align-items:center;background:{{agreeBg}};border-radius:20px;padding:14px 16px;cursor:pointer;min-height:56px;transition:background .2s ease">
+          <input type="checkbox" checked="{{agree}}" onChange="{{toggleAgree}}" style="width:24px;height:24px;accent-color:#1D1A16;flex:none">
+          <span style="font-weight:700;font-size:15px">I agree to the Privacy Notice and Community Guidelines</span>
+        </label>
+      </div>
+    </sc-if>
+  </div>
+  <sc-if value="{{hasBottom}}" hint-placeholder-val="{{ false }}">
+    <div style="padding:12px 24px 34px;display:flex;align-items:center;gap:12px;background:#FCF8F1">
+      <div style="flex:1;min-height:40px;display:flex;align-items:center">
+        <sc-if value="{{vis.pub}}" hint-placeholder-val="{{ false }}">
+          <div class="fade" style="display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Shown on your profile</div>
+        </sc-if>
+        <sc-if value="{{vis.priv}}" hint-placeholder-val="{{ false }}">
+          <div class="fade" style="display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 005.4-1.6"/></svg>Never shown. Only used to verify you</div>
+        </sc-if>
+        <sc-if value="{{vis.guide}}" hint-placeholder-val="{{ false }}">
+          <div class="fade" style="display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25"><img src="immus/sun.png" alt="" style="width:22px;height:22px;object-fit:contain">Only your guide sees this</div>
+        </sc-if>
+      </div>
+      <button type="button" onClick="{{onNext}}" aria-label="Continue" class="{{nextClass}}" style="width:56px;height:56px;border-radius:50%;border:0;flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:{{nextBg}};transition:background .25s ease">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{nextInk}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </sc-if>
+  <sc-if value="{{s.s13}}" hint-placeholder-val="{{ false }}">
+    <div class="enter" style="position:absolute;inset:0;background:#FCF8F1;display:flex;flex-direction:column;padding:80px 24px 40px;gap:18px">
+      <div style="position:relative;height:170px">
+        <img class="pop f1" src="immus/star.png" alt="" style="position:absolute;left:20px;top:20px;width:110px;height:110px;object-fit:contain">
+        <img class="pop2" src="immus/sun.png" alt="" style="position:absolute;left:130px;top:0;width:120px;height:120px;object-fit:contain">
+        <img class="pop3 f3" src="immus/sparkle.png" alt="" style="position:absolute;left:240px;top:50px;width:100px;height:100px;object-fit:contain">
+      </div>
+      <h1 style="margin:0;font-size:44px;font-weight:800;line-height:1">You’re in, {{name}}!</h1>
+      <div style="display:flex;gap:10px;align-items:flex-end">
+        <img src="immus/sun.png" alt="" style="width:36px;height:36px;object-fit:contain;flex:none">
+        <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:4px" aria-label="Your guide is typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        </sc-if>
+        <sc-if value="{{typed}}" hint-placeholder-val="{{ true }}">
+          <div class="fade" style="background:#fff;border-radius:20px 20px 20px 6px;padding:12px 16px 10px;font-size:16px;line-height:1.4;box-shadow:0 2px 10px rgba(29,26,22,.06)">{{welcomeMsg}}</div>
+        </sc-if>
+      </div>
+      <sc-if value="{{typed}}" hint-placeholder-val="{{ true }}">
+        <a href="Chat.dc.html" class="press pop2" style="display:flex;align-items:center;gap:12px;background:#FDE6D2;border-radius:20px;padding:14px 16px">
+          <span style="flex:1"><span style="display:block;font-weight:800;font-size:17px;color:#5A2A00">{{firstTopic}}</span><span style="display:block;font-size:14px;color:#8A3B00">Your first topic · about 5 min</span></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A2A00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </sc-if>
+      <div style="flex:1"></div>
+      <a href="HomeFirstDay.dc.html" class="press" style="background:#1D1A16;color:#fff;border-radius:999px;min-height:56px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:.04em">GO TO MY HOME</a>
+    </div>
+  </sc-if>
+  <sc-if value="{{sheetPhoto}}" hint-placeholder-val="{{ false }}">
+    <div class="scrim" style="position:absolute;inset:0;background:rgba(29,26,22,.45);display:flex;align-items:flex-end">
+      <div class="sheet" style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:22px 20px 36px;display:flex;flex-direction:column;gap:10px">
+        <div style="width:40px;height:5px;border-radius:3px;background:#E7DFD3;align-self:center;margin-bottom:6px"></div>
+        <div style="font-weight:800;font-size:20px">Add a photo</div>
+        <button type="button" class="press" onClick="{{choosePhoto}}" style="border:2px solid #1D1A16;background:#fff;cursor:pointer;border-radius:999px;min-height:52px;font-weight:700;font-size:15px;color:#1D1A16">Take a photo</button>
+        <button type="button" class="press" onClick="{{choosePhoto}}" style="border:2px solid #1D1A16;background:#fff;cursor:pointer;border-radius:999px;min-height:52px;font-weight:700;font-size:15px;color:#1D1A16">Choose from library</button>
+        <button type="button" onClick="{{closeSheets}}" style="border:0;background:transparent;cursor:pointer;min-height:44px;font-weight:700;font-size:15px;color:#6B6459">Cancel</button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{sheetSkip}}" hint-placeholder-val="{{ false }}">
+    <div class="scrim" style="position:absolute;inset:0;background:rgba(29,26,22,.45);display:flex;align-items:flex-end">
+      <div class="sheet" style="width:100%;background:#fff;border-radius:28px 28px 0 0;padding:22px 20px 36px;display:flex;flex-direction:column;gap:12px">
+        <div style="width:40px;height:5px;border-radius:3px;background:#E7DFD3;align-self:center;margin-bottom:6px"></div>
+        <div style="display:flex;gap:10px;align-items:center"><img src="immus/sun.png" alt="" style="width:40px;height:40px;object-fit:contain"><div style="font-weight:800;font-size:20px">Skip verification for now?</div></div>
+        <div style="font-size:16px;line-height:1.4;color:#4A443B">Verification is how everyone here knows they’re talking to a real person. Without it, you’ll be matched last and people may not reply. You can add it later from your profile.</div>
+        <button type="button" class="press" onClick="{{closeSheets}}" style="border:0;background:#1D1A16;color:#fff;cursor:pointer;border-radius:999px;min-height:54px;font-weight:700;font-size:16px">Add one now</button>
+        <button type="button" onClick="{{skipVerify}}" style="border:0;background:transparent;cursor:pointer;min-height:44px;font-weight:700;font-size:15px;color:#6B6459">Skip for now</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startStep":{"editor":"int","default":0,"min":0,"max":13},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const s = Math.max(0, Math.min(13, Number(props.startStep) || 0));
+    this.state = {
+      step: s,
+      name: s > 2 ? 'Camila' : '',
+      fromQ: s > 3 ? 'São Paulo, SP, Brazil' : '', from: s > 3 ? 'São Paulo, SP, Brazil' : '',
+      toQ: s > 7 ? 'Chicago, IL, USA' : '', to: s > 7 ? 'Chicago, IL, USA' : '',
+      langs: s > 4 ? [{ id: 1, lang: 'Portuguese (Brazil)', level: 'Native', primary: true }, { id: 2, lang: 'English', level: 'Advanced', primary: false }] : [{ id: 1, lang: 'Portuguese (Brazil)', level: null, primary: true }],
+      photo: s > 5, why: s > 8 ? 'Master’s' : null,
+      worries: s > 9 ? { home: true, bank: true } : {},
+      lastName: s > 10 ? 'Ribeiro' : '', dob: s > 10 ? '05/04/1999' : '',
+      ig: s > 10 ? 'camila.rib' : '', li: '', ref: '', open: null,
+      agree: false, sheet: null, typed: false
+    };
+  }
+  componentDidMount() { if (this.state.step === 13) this.type(); }
+  componentWillUnmount() { clearTimeout(this.t); }
+  type() { clearTimeout(this.t); this.setState({ typed: false }); this.t = setTimeout(() => this.setState({ typed: true }), 1400); }
+  go(step) { this.setState({ step, sheet: null, open: null }); if (step === 13) this.type(); }
+  renderVals() {
+    const st = this.state, step = st.step;
+    const s = {}; for (let i = 0; i <= 13; i++) s['s' + i] = step === i;
+    const name = st.name || 'friend';
+    const toCity = (st.to || 'Chicago, IL, USA').split(',')[0];
+
+    const phases = [
+      { label: 'You', desc: 'Who you are', from: 2, to: 6 },
+      { label: 'Your move', desc: 'Where you’re going and why', from: 7, to: 9 },
+      { label: 'Community', desc: 'Verify and join', from: 10, to: 12 }
+    ];
+    const phaseList = phases.map((p, i) => {
+      const size = p.to - p.from + 1;
+      const done = Math.max(0, Math.min(size, step - p.from + (step >= p.from ? 1 : 0)));
+      const complete = step > p.to;
+      const active = step >= p.from && step <= p.to;
+      return { label: p.label, desc: p.desc, n: String(i + 1),
+        fill: Math.round((done / size) * 100) + '%',
+        labelInk: active || complete ? '#1D1A16' : '#9A9186',
+        dotBg: complete ? '#FF8418' : '#fff', mark: complete ? '✓' : String(i + 1),
+        popClass: complete && step === 6 ? 'pop' : '',
+        line: i < 2 ? '#FFB27A' : 'transparent' };
+    });
+
+    const titles = { 2: 'What’s your first name?', 3: 'Where are you from?', 4: 'What languages do you speak?', 5: 'Add your picture',
+      7: 'Where are you moving to?', 8: 'Why are you moving?', 9: 'What’s on your mind?', 10: 'Help us keep Immus safe', 12: 'Our community agreement' };
+    const guides = { 2: 'First things first: what should people call you?', 3: 'Nice to meet you, ' + name + '! Where are you coming from?',
+      4: 'I’ll match you with people you can really talk to.', 5: 'A face helps people trust who they’re talking to.',
+      7: 'Now the exciting part. Where are you headed?', 8: 'What’s taking you to ' + toCity + '?',
+      9: 'Be honest, pick as many as you want. This is where I’ll start helping.',
+      10: 'Everyone here is verified, so you always know who you’re talking to.', 12: 'Last thing: how we take care of each other here.' };
+
+    // Place autocomplete (steps 3 and 7)
+    const isFrom = step === 3, isTo = step === 7;
+    const cities = ['São Paulo, SP, Brazil', 'Salvador, BA, Brazil', 'Santiago, Chile', 'Chicago, IL, USA', 'Charlotte, NC, USA', 'Lisbon, Portugal', 'Toronto, Canada', 'Berlin, Germany', 'Barranquilla, Colombia', 'Mumbai, India'];
+    const q = isFrom ? st.fromQ : st.toQ;
+    const chosen = isFrom ? st.from : st.to;
+    const sugg = (q && q !== chosen) ? cities.filter((c) => c.toLowerCase().includes(q.toLowerCase())).slice(0, 4).map((c) => ({
+      label: c, pick: () => this.setState(isFrom ? { from: c, fromQ: c } : { to: c, toQ: c }) })) : [];
+    const placeNote = isFrom ? '38 members are from ' + (st.from || '').split(',')[0] : '214 members live in ' + (st.to || '').split(',')[0];
+
+    // Languages
+    const levels = ['Basic', 'Intermediate', 'Advanced', 'Native'];
+    const setLang = (id, patch) => this.setState({ langs: this.state.langs.map((l) => l.id === id ? { ...l, ...patch } : (patch.primary ? { ...l, primary: false } : l)) });
+    const langs = st.langs.map((l) => ({
+      ...l,
+      onLang: (e) => setLang(l.id, { lang: e.target.value }),
+      makePrimary: () => setLang(l.id, { primary: true }),
+      primaryPressed: l.primary ? 'true' : 'false',
+      trackBg: l.primary ? '#FF8418' : '#CFC8BD', knobLeft: l.primary ? '23px' : '3px',
+      levels: levels.map((v) => ({ label: v, pressed: l.level === v ? 'true' : 'false', bg: l.level === v ? '#1D1A16' : 'transparent', ink: l.level === v ? '#fff' : '#1D1A16', border: l.level === v ? '#1D1A16' : '#CFC8BD', pick: () => setLang(l.id, { level: v }) }))
+    }));
+
+    // Why + worries
+    const whyList = ['Bachelor’s', 'Master’s', 'PhD', 'I got a new job', 'Transferred by my job', 'My partner got a job', 'I got married', 'I’m an expat'];
+    const whyChips = whyList.map((w) => ({ label: w, pressed: st.why === w ? 'true' : 'false', bg: st.why === w ? '#1D1A16' : 'transparent', ink: st.why === w ? '#fff' : '#1D1A16', pick: () => this.setState({ why: w }) }));
+    const L = ['#CDE0F4', '#003C8C', '#2B8CFF'];
+    const worryList = [
+      { id: 'home', label: 'Finding a home', c: L },
+      { id: 'bank', label: 'Opening a bank account', c: L },
+      { id: 'move', label: 'Getting around', c: L },
+      { id: 'friends', label: 'Making friends', c: L },
+      { id: 'papers', label: 'Visa and paperwork', c: L },
+      { id: 'health', label: 'Healthcare', c: L },
+      { id: 'winter', label: 'The winter', c: L },
+      { id: 'culture', label: 'Fitting in', c: L }
+    ];
+    const worryChips = worryList.map((w) => { const on = !!st.worries[w.id]; return { label: w.label, pressed: on ? 'true' : 'false',
+      bg: on ? w.c[0] : 'transparent', ink: on ? w.c[1] : '#1D1A16', border: on ? w.c[2] : '#CFC8BD',
+      pick: () => this.setState({ worries: { ...this.state.worries, [w.id]: !on } }) }; });
+    const worryCount = Object.values(st.worries).filter(Boolean).length;
+
+    // Verification
+    const mDefs = [
+      { id: 'ig', label: 'Instagram', hint: 'Your username', badge: 'IG', placeholder: '@username', ib: '#EFE9DF', ii: '#1D1A16' },
+      { id: 'li', label: 'LinkedIn', hint: 'Your profile link', badge: 'in', placeholder: 'linkedin.com/in/…', ib: '#EFE9DF', ii: '#1D1A16' },
+      { id: 'ref', label: 'Someone who knows you', hint: 'A member or friend who can vouch', badge: '+1', placeholder: 'Their name or e-mail', ib: '#EFE9DF', ii: '#1D1A16' }
+    ];
+    const methods = mDefs.map((m) => { const val = st[m.id]; const done = !!(val && val.length > 1); const open = st.open === m.id;
+      return { ...m, value: val, open, iconBg: m.ib, iconInk: m.ii,
+        border: done ? '#1F7A3A' : (open ? '#1D1A16' : 'transparent'),
+        status: done ? 'Added' : 'Add', statusInk: done ? '#1F7A3A' : '#6B6459',
+        toggle: () => this.setState({ open: open ? null : m.id }),
+        onChange: (e) => this.setState({ [m.id]: e.target.value }) }; });
+    const vCount = methods.filter((m) => m.status === 'Added').length;
+    const verifyDots = [0, 1, 2].map((i) => ({ bg: i < vCount ? '#1F7A3A' : '#E7DFD3' }));
+    const verifyLabel = ['Not verified yet', 'Verified', 'Strongly verified', 'Fully verified'][vCount];
+
+    // Next button state
+    const valid = {
+      2: st.name.trim().length > 0, 3: !!st.from, 4: st.langs.every((l) => l.lang && l.level), 5: st.photo,
+      7: !!st.to, 8: !!st.why, 9: worryCount > 0, 10: true, 12: st.agree
+    }[step];
+    const onNext = () => {
+      if (!valid) return;
+      if (step === 10 && vCount === 0) { this.setState({ sheet: 'skip' }); return; }
+      this.go(step + 1);
+    };
+    const visMap = { 2: 'pub', 3: 'pub', 4: 'pub', 5: 'pub', 7: 'pub', 8: 'pub', 9: 'guide', 10: 'priv' };
+
+    const firstTopic = st.worries.bank && !st.worries.home ? 'Opening a bank account with no US history' : 'Renting with no US credit history';
+    const worryText = st.worries.home ? 'finding a home is on your mind' : (st.worries.bank ? 'banking is on your mind' : 'you’ve got a few things on your mind');
+    const welcomeMsg = 'Welcome! Since you’re moving to ' + toCity + (st.why ? ' for ' + (st.why === 'Master’s' ? 'your Master’s' : 'a fresh start') : '') + ' and ' + worryText + ', let’s start there. I’ve also found 3 people from Brazil who are happy to say hi.';
+
+    return {
+      s, name, to: toCity, initial: (st.name || 'C').charAt(0).toUpperCase(),
+      chrome: step >= 2 && step <= 12,
+      bodyDisplay: step >= 2 && step <= 12 ? 'flex' : 'none',
+      hasHeader: !!titles[step], title: titles[step] || '', guide: guides[step] || '',
+      hasBottom: step >= 2 && step <= 12 && step !== 6 && step !== 11,
+      vis: { pub: visMap[step] === 'pub', priv: visMap[step] === 'priv', guide: visMap[step] === 'guide' },
+      nextBg: valid ? '#FF8418' : '#D9D2C6', nextInk: valid ? '#1D1A16' : '#fff', nextClass: valid ? 'ready' : '',
+      onNext, next: () => this.go(step + 1), back: () => this.go(step === 7 ? 6 : Math.max(0, step - 1)),
+      phaseList,
+      onName: (e) => this.setState({ name: e.target.value }),
+      isPlace: isFrom || isTo, placeQ: q,
+      onPlace: (e) => this.setState(isFrom ? { fromQ: e.target.value, from: '' } : { toQ: e.target.value, to: '' }),
+      sugg, showSugg: sugg.length > 0, placeChosen: !!chosen && q === chosen, placeNote,
+      placeChipBg: '#FDE6D2', placeChipInk: '#8A3B00',
+      langs, addLang: () => this.setState({ langs: [...st.langs, { id: Date.now(), lang: '', level: null, primary: false }] }),
+      photo: st.photo, noPhoto: !st.photo,
+      openSheet: () => this.setState({ sheet: 'photo' }), choosePhoto: () => this.setState({ photo: true, sheet: null }),
+      closeSheets: () => this.setState({ sheet: null }), skipVerify: () => this.go(11),
+      sheetPhoto: st.sheet === 'photo', sheetSkip: st.sheet === 'skip',
+      whyChips, worryChips,
+      lastName: st.lastName, dob: st.dob,
+      onLast: (e) => this.setState({ lastName: e.target.value }), onDob: (e) => this.setState({ dob: e.target.value }),
+      methods, verifyDots, verifyLabel,
+      agree: st.agree, agreeBg: st.agree ? '#FDE6D2' : '#fff', toggleAgree: () => this.setState({ agree: !st.agree }),
+      typing: !st.typed, typed: st.typed, welcomeMsg, firstTopic
+    };
+  }
+}
+</script>
+</body>
+</html>

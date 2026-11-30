@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Immus — Components showcase</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Baloo 2',system-ui,sans-serif;color:#1D1A16}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit;}
+.card{background:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.press{transition:transform .15s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.press:active{transform:scale(.95)}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+.think{animation:think 1s ease-in-out infinite}
+@keyframes think{50%{transform:rotate(14deg) scale(1.06)}}
+.f1{animation:f1 3.4s ease-in-out infinite}.f2{animation:f2 3s ease-in-out .4s infinite}.f3{animation:f3 3.8s ease-in-out .8s infinite}
+@keyframes f1{50%{transform:translateY(-8px) rotate(-8deg)}}@keyframes f2{50%{transform:translateY(-6px) rotate(10deg)}}@keyframes f3{50%{transform:translateY(-10px) rotate(-6deg)}}
+.msg{animation:msg .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes msg{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.fade{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+.ready{animation:ready .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes ready{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.dot{width:7px;height:7px;border-radius:50%;background:#8A3B00;display:inline-block;animation:dot 1s infinite}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.bar{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ringc{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.ping{position:absolute;inset:-6px;border-radius:999px;border:2px solid #FF3FD3;animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+.burst span{position:absolute;width:10px;height:10px;border-radius:50%}
+@keyframes b1{from{opacity:1}to{transform:translate(-60px,-40px);opacity:0}}@keyframes b2{from{opacity:1}to{transform:translate(55px,-45px);opacity:0}}@keyframes b3{from{opacity:1}to{transform:translate(-40px,30px);opacity:0}}@keyframes b4{from{opacity:1}to{transform:translate(50px,35px);opacity:0}}
+.star{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.star:hover{transform:scale(1.15) rotate(-8deg)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:5px;background:#FDE6D2;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#FF8418;border:3px solid #1D1A16;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#FF8418;border:3px solid #1D1A16;cursor:pointer}
+.btnp:hover{filter:brightness(1.6)}
+.btns:hover{background:#1D1A16 !important;color:#fff !important}
+.press:focus-visible,.star:focus-visible{outline:3px solid #2B8CFF;outline-offset:2px}
+.spinner{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="width:1600px;height:1100px;background:#ECE6DC;padding:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start;overflow:hidden">
+
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <div class="card" style="flex-direction:row;justify-content:space-around;align-items:flex-end;padding:22px 12px 16px">
+      <img class="f1" src="immus/star.png" alt="" style="width:76px;height:76px;object-fit:contain">
+      <img class="f2" src="immus/sun.png" alt="" style="width:88px;height:88px;object-fit:contain">
+      <img class="f3" src="immus/sparkle.png" alt="" style="width:70px;height:70px;object-fit:contain">
+    </div>
+    <div class="card" style="flex-direction:row;gap:10px;justify-content:center;padding:18px">
+      <span style="width:40px;height:40px;border-radius:50%;background:#2B8CFF"></span>
+      <span style="width:40px;height:40px;border-radius:50%;background:#CDE0F4"></span>
+      <span style="width:40px;height:40px;border-radius:50%;background:#FF3FD3"></span>
+      <span style="width:40px;height:40px;border-radius:50%;background:#FCC8E9"></span>
+      <span style="width:40px;height:40px;border-radius:50%;background:#FF8418"></span>
+      <span style="width:40px;height:40px;border-radius:50%;background:#FDE6D2"></span>
+      <span style="width:40px;height:40px;border-radius:50%;background:#1D1A16"></span>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:flex-end;min-height:110px">
+        <img class="{{mascotClass}}" src="immus/sun.png" alt="" style="width:40px;height:40px;object-fit:contain;flex:none">
+        <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}"><div style="background:#FDF1E6;border-radius:18px;padding:12px 14px;display:flex;gap:4px" aria-label="Typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></sc-if>
+        <sc-if value="{{typed}}" hint-placeholder-val="{{ true }}"><div class="msg" style="background:#FDF1E6;border-radius:20px 20px 20px 6px;padding:10px 14px 8px;font-size:15px;line-height:1.35">Landlords check your credit score, but there are workarounds.</div></sc-if>
+      </div>
+      <div style="align-self:flex-end;max-width:85%;background:#1D1A16;color:#fff;border-radius:20px 20px 6px 20px;padding:8px 14px 6px;font-size:15px;line-height:1.35">Can I rent with no US credit?</div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #1D1A16;border-radius:24px;padding:6px 6px 6px 16px;height:56px">
+      <input type="text" aria-label="Ask the guide" placeholder="{{placeholder}}" style="flex:1;border:0;outline:0;font-size:15px;background:transparent;min-width:0;color:#1D1A16">
+      <button type="button" class="press" aria-label="Send" style="width:40px;height:40px;border-radius:50%;border:0;background:#1D1A16;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{replies}}" as="r" hint-placeholder-count="3">
+        <button type="button" class="press" onClick="{{r.pick}}" style="border:0;cursor:pointer;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:14px;line-height:1;background:{{r.bg}};color:{{r.ink}}">{{r.label}}</button>
+      </sc-for>
+    </div>
+    <div class="card" style="gap:10px">
+      <button type="button" class="press btnp" onClick="{{submit}}" aria-busy="{{busy}}" style="border:0;cursor:pointer;background:#1D1A16;color:#fff;border-radius:999px;height:56px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;line-height:1;letter-spacing:.04em">
+        <sc-if value="{{pIdle}}" hint-placeholder-val="{{ true }}"><span class="fade">SAVE MY ANSWERS</span></sc-if>
+        <sc-if value="{{pLoading}}" hint-placeholder-val="{{ false }}"><span class="spinner" aria-hidden="true"></span><span>SAVING</span></sc-if>
+        <sc-if value="{{pDone}}" hint-placeholder-val="{{ false }}"><svg class="pop" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>SAVED</span></sc-if>
+      </button>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <button type="button" class="press btns" style="border:2px solid #1D1A16;cursor:pointer;background:transparent;color:#1D1A16;border-radius:999px;height:48px;font-weight:700;font-size:14px;line-height:1;letter-spacing:.04em">SECONDARY</button>
+        <button type="button" disabled aria-disabled="true" style="border:0;cursor:not-allowed;background:#E7DFD3;color:#8C8478;border-radius:999px;height:48px;font-weight:700;font-size:14px;line-height:1;letter-spacing:.04em">DISABLED</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <button type="button" class="press" onClick="{{learn}}" aria-label="Housing topic" style="border:0;cursor:pointer;text-align:left;background:#CDE0F4;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:16px">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#fff" stroke-width="5"/><circle class="ringc" cx="22" cy="22" r="18" fill="none" stroke="#003C8C" stroke-width="5" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="{{offset}}" transform="rotate(-90 22 22)"/></svg>
+        <span><span style="display:block;font-weight:800;font-size:17px;line-height:1.1;color:#003C8C">Housing</span><span style="display:block;font-size:13px;color:#003C8C">{{status}}</span></span>
+      </button>
+      <div style="background:#2B8CFF;border-radius:24px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+        <img src="immus/star.png" alt="" style="position:absolute;right:-14px;top:-12px;width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))">
+        <span style="font-weight:800;font-size:17px;line-height:1.1;color:#0A1F3D;margin-top:40px">Start · 5 min</span>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <sc-for list="{{terms}}" as="t" hint-placeholder-count="3">
+          <button type="button" class="press" onClick="{{t.pick}}" aria-expanded="{{t.expanded}}" style="border:0;cursor:pointer;font-weight:700;font-size:14px;line-height:1;border-radius:999px;height:36px;padding:0 12px;background:{{t.bg}};color:{{t.ink}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{termOpen}}" hint-placeholder-val="{{ true }}">
+        <div class="fade" style="background:#CDE0F4;color:#003C8C;border-radius:14px;padding:10px 12px 8px;font-size:14px;line-height:1.35">{{termText}}</div>
+      </sc-if>
+    </div>
+    <div class="card">
+      <div style="height:6px;border-radius:3px;background:#EFE6D8;overflow:hidden"><div class="bar" style="height:6px;border-radius:3px;background:#2B8CFF;width:{{docsPct}}"></div></div>
+      <sc-for list="{{docs}}" as="d" hint-placeholder-count="3">
+        <button type="button" class="press" onClick="{{d.toggle}}" aria-pressed="{{d.pressed}}" style="border:0;cursor:pointer;text-align:left;background:{{d.bg}};border-radius:14px;padding:0 12px;display:flex;gap:10px;align-items:center;height:52px">
+          <span style="width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid #1D1A16;background:{{d.check}}"><sc-if value="{{d.done}}" hint-placeholder-val="{{ false }}"><svg class="pop" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></sc-if></span>
+          <span style="font-weight:700;font-size:15px;color:#1D1A16">{{d.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div class="card" style="flex-direction:row;justify-content:center;gap:2px;padding:12px">
+      <sc-for list="{{stars}}" as="s" hint-placeholder-count="5">
+        <button type="button" class="star" onClick="{{s.pick}}" aria-label="{{s.label}}" style="border:0;background:transparent;cursor:pointer;width:52px;height:52px;padding:4px"><svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="{{s.fill}}" stroke="{{s.stroke}}" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <div class="card" style="border:2px solid #1D1A16">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:48px;height:48px;border-radius:50%;background:#FDE6D2;color:#8A3B00;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none">P</span>
+        <div style="flex:1"><div style="font-weight:800;font-size:16px">Paolo V.</div><div style="font-size:13px;color:#6B6459">Barranquilla → Lincoln Park</div></div>
+        <button type="button" class="press" onClick="{{connect}}" style="position:relative;border:0;cursor:pointer;font-weight:700;font-size:14px;line-height:1;border-radius:999px;height:42px;padding:0 14px;background:{{cBg}};color:{{cInk}}">
+          <sc-if value="{{connected}}" hint-placeholder-val="{{ false }}"><span class="burst" aria-hidden="true" style="position:absolute;left:50%;top:50%"><span style="background:#FF8418;animation:b1 .7s ease-out both"></span><span style="background:#FF3FD3;animation:b2 .7s ease-out both"></span><span style="background:#2B8CFF;animation:b3 .7s ease-out both"></span><span style="background:#FF8418;animation:b4 .7s ease-out both"></span></span></sc-if>
+          <span class="{{cClass}}" style="display:inline-block">{{cLabel}}</span>
+        </button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;background:#CDE0F4;color:#003C8C;border-radius:999px;font-size:12px;font-weight:700;line-height:1">Foreign bank statement</span>
+        <span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;background:#FCC8E9;color:#8A006B;border-radius:999px;font-size:12px;font-weight:700;line-height:1">Your area</span>
+        <span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;background:#FDE6D2;color:#8A3B00;border-radius:999px;font-size:12px;font-weight:700;line-height:1">Speaks Spanish</span>
+      </div>
+    </div>
+    <div class="card" style="background:#FDE6D2">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <div style="background:#fff;border-radius:14px;padding:10px 12px 8px"><div style="font-size:22px;font-weight:800;line-height:1">Simple</div><div style="font-size:13px;color:#6B6459">overall effort</div></div>
+        <div style="background:#fff;border-radius:14px;padding:10px 12px 8px"><div style="font-size:22px;font-weight:800;line-height:1">~2 weeks</div><div style="font-size:13px;color:#6B6459">average time</div></div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:10px 12px 8px;font-size:14px;line-height:1.4">“Ask which documents they accept before paying any fee.”<div style="font-size:12px;color:#6B6459;margin-top:2px">Lin M. · Lima → Chicago</div></div>
+    </div>
+    <div class="card" style="flex-direction:row;align-items:center;gap:12px">
+      <div style="display:flex">
+        <span style="width:34px;height:34px;border-radius:50%;background:#FDE6D2;color:#8A3B00;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">P</span>
+        <span style="width:34px;height:34px;border-radius:50%;background:#FDE6D2;color:#8A3B00;border:2px solid #fff;margin-left:-10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">L</span>
+        <span style="width:34px;height:34px;border-radius:50%;background:#FDE6D2;color:#8A3B00;border:2px solid #fff;margin-left:-10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">R</span>
+        <span style="width:34px;height:34px;border-radius:50%;background:#1D1A16;color:#fff;border:2px solid #fff;margin-left:-10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">+9</span>
+      </div>
+      <span style="font-size:14px;color:#6B6459">live in Lincoln Park</span>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:baseline;justify-content:center;gap:8px"><span style="font-size:56px;font-weight:800;line-height:1">{{weeks}}</span><span style="font-size:18px;font-weight:700;color:#6B6459">{{weeksLabel}}</span></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button type="button" class="press" onClick="{{sl.minus}}" aria-label="One week less" style="width:40px;height:40px;border-radius:50%;border:2px solid #1D1A16;background:#fff;color:#1D1A16;cursor:pointer;font-weight:800;font-size:20px;line-height:1;flex:none">−</button>
+        <button type="button" aria-label="{{sl.label}}" onPointerDown="{{sl.down}}" onPointerMove="{{sl.move}}" onPointerUp="{{sl.up}}" onPointerCancel="{{sl.up}}" onKeyDown="{{sl.key}}" style="flex:1;position:relative;height:40px;border:0;background:transparent;cursor:pointer;padding:0;touch-action:none">
+          <span style="position:absolute;left:0;right:0;top:15px;height:10px;border-radius:5px;background:#FDE6D2"></span>
+          <span style="position:absolute;left:0;top:15px;height:10px;border-radius:5px;background:#FF8418;width:{{sl.fill}}"></span>
+          <span style="position:absolute;top:5px;left:calc({{sl.fill}} - 15px);width:30px;height:30px;border-radius:50%;background:#FF8418;border:3px solid #1D1A16;box-shadow:0 2px 6px rgba(29,26,22,.25)"></span>
+        </button>
+        <button type="button" class="press" onClick="{{sl.plus}}" aria-label="One week more" style="width:40px;height:40px;border-radius:50%;border:2px solid #1D1A16;background:#fff;color:#1D1A16;cursor:pointer;font-weight:800;font-size:20px;line-height:1;flex:none">+</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{efforts}}" as="e" hint-placeholder-count="4">
+        <button type="button" class="press" onClick="{{e.pick}}" aria-pressed="{{e.pressed}}" style="border:2px solid #1D1A16;cursor:pointer;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:14px;line-height:1;background:{{e.bg}};color:{{e.ink}}">{{e.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <div style="position:relative;height:200px;border-radius:24px;overflow:hidden;background:#FCC8E9">
+      <div style="position:absolute;right:-40px;top:0;bottom:0;width:110px;background:#9CCBFF;transform:skewX(-8deg)"></div>
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.55) 2px,transparent 2px);background-size:28px 28px"></div>
+      <sc-for list="{{hoods}}" as="h" hint-placeholder-count="3">
+        <button type="button" onClick="{{h.pick}}" aria-label="{{h.name}}" aria-pressed="{{h.pressed}}" style="position:absolute;left:{{h.x}};top:{{h.y}};transform:{{h.scale}};transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s ease;border:0;cursor:pointer;display:flex;align-items:center;gap:6px;border-radius:999px;height:34px;padding:0 10px 0 5px;background:{{h.pinBg}};box-shadow:0 4px 12px rgba(138,0,107,.2)">
+          <sc-if value="{{h.sel}}" hint-placeholder-val="{{ false }}"><span class="ping"></span></sc-if>
+          <span style="width:24px;height:24px;border-radius:50%;background:#FF3FD3;color:#fff;font-weight:800;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center">{{h.members}}</span>
+          <span style="font-weight:700;font-size:13px;line-height:1;color:{{h.pinInk}}">{{h.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div class="card" style="border:2px solid #FF3FD3">
+      <div style="display:flex;align-items:center;gap:10px"><span style="flex:1;font-weight:800;font-size:17px">{{selName}}</span><span style="display:inline-flex;align-items:center;height:26px;padding:0 10px;background:#FCC8E9;color:#8A006B;border-radius:999px;font-weight:800;font-size:12px;line-height:1">{{selMatch}}</span></div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <sc-for list="{{selTraits}}" as="tr" hint-placeholder-count="2"><div style="background:#FCF8F1;border-radius:12px;padding:8px 10px 6px"><div style="font-weight:800;font-size:14px">{{tr.k}}</div><div style="font-size:12px;color:#6B6459">{{tr.v}}</div></div></sc-for>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <sc-for list="{{levels}}" as="v" hint-placeholder-count="4">
+          <button type="button" class="press" onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" style="border:2px solid {{v.border}};cursor:pointer;border-radius:999px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;line-height:1;background:{{v.bg}};color:{{v.ink}}">{{v.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <button type="button" onClick="{{togglePrimary}}" role="switch" aria-checked="{{primaryAria}}" style="border:0;background:transparent;cursor:pointer;padding:0;height:44px;display:flex;align-items:center;gap:10px">
+          <span style="position:relative;width:48px;height:28px;border-radius:999px;background:{{trackBg}};transition:background .2s ease;display:block"><span style="position:absolute;top:3px;left:{{knobLeft}};width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(29,26,22,.25);transition:left .25s cubic-bezier(.3,1.4,.5,1)"></span></span><span style="font-weight:700;font-size:15px;line-height:1;color:#1D1A16">Primary</span>
+        </button>
+        <button type="button" onClick="{{toggleNext}}" aria-label="Continue" class="{{nClass}}" style="width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:{{nBg}};transition:background .25s ease"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{nInk}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <button type="button" class="card press" onClick="{{toggleVerify}}" style="border:0;cursor:pointer;flex-direction:row;align-items:center;gap:12px;text-align:left">
+      <span style="flex:1;font-weight:800;font-size:16px;color:#1D1A16">{{verifyLabel}}</span>
+      <span style="display:flex;gap:4px"><sc-for list="{{vdots}}" as="d" hint-placeholder-count="3"><span style="width:20px;height:8px;border-radius:4px;background:{{d.bg}};transition:background .3s ease"></span></sc-for></span>
+    </button>
+    <nav aria-label="Main" style="background:#fff;border-radius:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 6px 12px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button type="button" onClick="{{t.pick}}" aria-current="{{t.current}}" style="border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:52px;color:{{t.ink}};font-weight:{{t.weight}};font-size:12px;line-height:1">
+          <span style="width:52px;height:30px;border-radius:999px;background:{{t.bg}};display:flex;align-items:center;justify-content:center;transition:background .25s ease"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"/></svg></span>{{t.label}}
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1100}}'>
+class Component extends DCLogic {
+  slider() {
+    const w = this.state.weeks;
+    const set = (v) => this.setState({ weeks: Math.max(1, Math.min(12, v)) });
+    const from = (e) => { const r = e.currentTarget.getBoundingClientRect(); const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); set(1 + Math.round(x * 11)); };
+    return {
+      fill: Math.round((w - 1) / 11 * 100) + '%', label: 'Weeks: ' + w,
+      down: (e) => { e.stopPropagation(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} this.drag = true; from(e); },
+      move: (e) => { if (this.drag) { e.stopPropagation(); from(e); } },
+      up: () => { this.drag = false; },
+      key: (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); set(w + 1); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); set(w - 1); } },
+      minus: () => set(w - 1), plus: () => set(w + 1)
+    };
+  }
+  constructor(props) {
+    super(props);
+    this.state = { typed: false, ph: 0, reply: null, n: 3, term: 'guarantor', docs: { id: true }, r: 4, c: false, weeks: 3, effort: 'Simple', sel: 'lp', level: 'Native', primary: true, next: true, verified: 1, tab: 'home', p: 'idle' };
+  }
+  componentDidMount() {
+    this.play();
+    this.loop = setInterval(() => this.play(), 6000);
+    this.iv = setInterval(() => this.setState({ ph: (this.state.ph + 1) % 4 }), 2600);
+  }
+  componentWillUnmount() { clearInterval(this.loop); clearInterval(this.iv); clearTimeout(this.t); clearTimeout(this.pt); clearTimeout(this.pt2); }
+  play() { clearTimeout(this.t); this.setState({ typed: false }); this.t = setTimeout(() => this.setState({ typed: true }), 1500); }
+  renderVals() {
+    const sl = this.slider();
+    const st = this.state;
+    const phs = ['Ask anything about your move…', 'What do I need for a lease?', 'Is Lincoln Park walkable?', 'Who else is from Brazil?'];
+    const rl = [{ id: 'l', label: 'What’s a guarantor?', bg: '#CDE0F4', ink: '#003C8C' }, { id: 'e', label: 'Areas in my budget', bg: '#FCC8E9', ink: '#8A006B' }, { id: 'p', label: 'Who did this?', bg: '#FDE6D2', ink: '#8A3B00' }];
+    const replies = rl.map((r) => { const on = st.reply === r.id; return { label: r.label, bg: on ? '#1D1A16' : r.bg, ink: on ? '#fff' : r.ink, pick: () => this.setState({ reply: on ? null : r.id }) }; });
+    const defs = { credit: ['Credit score', 'A number that shows how reliably you pay bills in the US. New arrivals start with none.'], guarantor: ['Guarantor', 'Someone, or a paid service, who promises to pay your rent if you can’t.'], deposit: ['Deposit', 'Usually 1–2 months of rent, returned when you move out.'] };
+    const terms = Object.keys(defs).map((k) => ({ label: defs[k][0], expanded: st.term === k ? 'true' : 'false', bg: st.term === k ? '#003C8C' : '#CDE0F4', ink: st.term === k ? '#fff' : '#003C8C', pick: () => this.setState({ term: st.term === k ? null : k }) }));
+    const dl = [{ id: 'id', name: 'Passport + visa' }, { id: 'funds', name: 'Proof of funds' }, { id: 'letter', name: 'Offer letter' }];
+    const docs = dl.map((d) => { const done = !!st.docs[d.id]; return { ...d, done, pressed: done ? 'true' : 'false', bg: done ? '#EAF2FC' : '#F6F1E9', check: done ? '#1D1A16' : '#fff', toggle: () => this.setState({ docs: { ...this.state.docs, [d.id]: !done } }) }; });
+    const docsDone = docs.filter((d) => d.done).length;
+    const stars = [1, 2, 3, 4, 5].map((k) => ({ label: k + ' stars', fill: k <= st.r ? '#FFB020' : '#fff', stroke: k <= st.r ? '#B86E00' : '#9A9186', pick: () => this.setState({ r: k }) }));
+    const efforts = ['Super easy', 'Simple', 'Pushed me', 'Big learning'].map((l) => ({ label: l, pressed: st.effort === l ? 'true' : 'false', bg: st.effort === l ? '#1D1A16' : '#fff', ink: st.effort === l ? '#fff' : '#1D1A16', pick: () => this.setState({ effort: l }) }));
+    const hd = [
+      { id: 'lp', name: 'Lincoln Park', x: '20px', y: '30px', members: 12, match: '94% match', traits: [{ k: 'Safe', v: 'Well-lit streets' }, { k: 'Quiet', v: 'Residential' }] },
+      { id: 'sv', name: 'Streeterville', x: '130px', y: '92px', members: 8, match: '88% match', traits: [{ k: 'Lakefront', v: 'Running trail' }, { k: 'Pricier', v: 'Above range' }] },
+      { id: 'hp', name: 'Hyde Park', x: '30px', y: '150px', members: 15, match: '81% match', traits: [{ k: 'Campus', v: 'UChicago' }, { k: 'Budget', v: 'Below range' }] }
+    ];
+    const hoods = hd.map((h) => { const sel = st.sel === h.id; return { ...h, sel, pressed: sel ? 'true' : 'false', scale: sel ? 'scale(1.12)' : 'scale(1)', pinBg: sel ? '#1D1A16' : '#fff', pinInk: sel ? '#fff' : '#8A006B', pick: () => this.setState({ sel: h.id }) }; });
+    const cur = hd.find((h) => h.id === st.sel) || hd[0];
+    const levels = ['Basic', 'Intermediate', 'Advanced', 'Native'].map((v) => ({ label: v, pressed: st.level === v ? 'true' : 'false', bg: st.level === v ? '#1D1A16' : 'transparent', ink: st.level === v ? '#fff' : '#1D1A16', border: st.level === v ? '#1D1A16' : '#CFC8BD', pick: () => this.setState({ level: v }) }));
+    const td = [
+      { id: 'home', label: 'Home', color: '#FF8418', icon: 'M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z' },
+      { id: 'explore', label: 'Explore', color: '#FF3FD3', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z' },
+      { id: 'meet', label: 'Meet', color: '#FF8418', icon: 'M9 4.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6' },
+      { id: 'you', label: 'You', color: '#E7DFD3', icon: 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21a8 8 0 0116 0' }
+    ];
+    const tabs = td.map((t) => { const on = st.tab === t.id; return { label: t.label, icon: t.icon, current: on ? 'page' : 'false', bg: on ? t.color : 'transparent', ink: on ? '#1D1A16' : '#6B6459', weight: on ? '700' : '500', pick: () => this.setState({ tab: t.id }) }; });
+    const v = st.verified;
+    return {
+      sl,
+      pIdle: st.p === 'idle', pLoading: st.p === 'loading', pDone: st.p === 'done', busy: st.p === 'loading' ? 'true' : 'false',
+      submit: () => { if (st.p !== 'idle') return; this.setState({ p: 'loading' }); this.pt = setTimeout(() => this.setState({ p: 'done' }), 1200); this.pt2 = setTimeout(() => this.setState({ p: 'idle' }), 2800); },
+      typing: !st.typed, typed: st.typed, mascotClass: st.typed ? 'bob' : 'think', placeholder: phs[st.ph], replies,
+      offset: Math.round(113 * (1 - st.n / 5)), status: st.n + ' of 5 learned', learn: () => this.setState({ n: st.n >= 5 ? 0 : st.n + 1 }),
+      terms, termOpen: !!st.term, termText: st.term ? defs[st.term][1] : '',
+      docs, docsPct: Math.round(docsDone / 3 * 100) + '%', stars,
+      connected: st.c, cLabel: st.c ? 'Sent' : 'Connect', cBg: st.c ? '#1D1A16' : '#FF8418', cInk: st.c ? '#fff' : '#1D1A16', cClass: st.c ? 'pop' : '', connect: () => this.setState({ c: !st.c }),
+      weeks: st.weeks, weeksLabel: st.weeks === 1 ? 'week' : 'weeks', onWeeks: (e) => this.setState({ weeks: Number(e.target.value) }), efforts,
+      hoods, selName: cur.name, selMatch: cur.match, selTraits: cur.traits,
+      levels, togglePrimary: () => this.setState({ primary: !st.primary }), primaryAria: st.primary ? 'true' : 'false', trackBg: st.primary ? '#FF8418' : '#CFC8BD', knobLeft: st.primary ? '23px' : '3px',
+      nBg: st.next ? '#FF8418' : '#D9D2C6', nInk: st.next ? '#1D1A16' : '#fff', nClass: st.next ? 'ready' : '', toggleNext: () => this.setState({ next: !st.next }),
+      verifyLabel: ['Not verified yet', 'Verified', 'Strongly verified', 'Fully verified'][v], vdots: [0, 1, 2].map((i) => ({ bg: i < v ? '#1F7A3A' : '#E7DFD3' })), toggleVerify: () => this.setState({ verified: (v + 1) % 4 }),
+      tabs
+    };
+  }
+}
+</script>
+</body>
+</html>

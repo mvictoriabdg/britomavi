@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Immus — Share your experience</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Baloo 2',system-ui,sans-serif;color:#1D1A16}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit;}
+.scroll::-webkit-scrollbar{display:none}
+.msg{animation:msg .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes msg{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.press{transition:transform .15s ease,background .2s ease,color .2s ease}
+.press:active{transform:scale(.94)}
+.star{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.star:hover{transform:scale(1.15) rotate(-8deg)}
+.party{animation:party .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes party{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.1) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:5px;background:#FDE6D2;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#FF8418;border:3px solid #1D1A16;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#FF8418;border:3px solid #1D1A16;cursor:pointer}
+.num{transition:transform .15s ease}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#FCF8F1;position:relative;overflow:hidden;display:flex;flex-direction:column">
+  <header style="padding:54px 16px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #EFE6D8">
+    <a href="Chat.dc.html" aria-label="Back" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="flex:1"><div style="font-weight:800;font-size:17px;line-height:1.1">Housing · done</div><div style="font-size:13px;color:#6B6459">Pass it on to who’s next</div></div>
+    <a href="Main.dc.html" style="font-weight:700;font-size:14px;color:#8A3B00;padding:10px">Later</a>
+  </header>
+
+  <div class="scroll" style="flex:1;overflow-y:auto;padding:18px 16px 32px;display:flex;flex-direction:column;gap:14px">
+
+    <div class="msg" style="display:flex;gap:8px;align-items:flex-end">
+      <img src="immus/sun.png" alt="" style="width:34px;height:34px;object-fit:contain;display:block;flex:none">
+      <div style="background:#fff;border-radius:22px 22px 22px 6px;padding:12px 16px 10px;font-size:16px;line-height:1.4;box-shadow:0 2px 10px rgba(29,26,22,.05)">You signed your lease! Three quick taps and your experience helps the next person moving to Chicago. How did it go overall?</div>
+    </div>
+    <div class="msg" style="display:flex;justify-content:center;gap:6px;padding:4px 0">
+      <sc-for list="{{stars}}" as="st" hint-placeholder-count="5">
+        <button type="button" class="star" onClick="{{st.pick}}" aria-label="{{st.label}}" style="border:0;background:transparent;cursor:pointer;width:52px;height:52px;padding:4px">
+          <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="{{st.fill}}" stroke="{{st.stroke}}" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+      <div class="msg" style="background:#fff;border-radius:22px 22px 22px 6px;padding:12px 16px 10px;font-size:16px;line-height:1.4;box-shadow:0 2px 10px rgba(29,26,22,.05);max-width:88%">How much effort did it take?</div>
+      <div class="msg" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
+        <sc-for list="{{efforts}}" as="e" hint-placeholder-count="5">
+          <button type="button" class="press" onClick="{{e.pick}}" style="border:2px solid #1D1A16;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px 4px;min-height:40px;background:{{e.bg}};color:{{e.ink}}">{{e.label}}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{s2}}" hint-placeholder-val="{{ true }}">
+      <div class="msg" style="background:#fff;border-radius:22px 22px 22px 6px;padding:12px 16px 10px;font-size:16px;line-height:1.4;box-shadow:0 2px 10px rgba(29,26,22,.05);max-width:88%">And from first search to keys in hand, how long?</div>
+      <div class="msg" style="background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 10px rgba(29,26,22,.05)">
+        <div style="display:flex;align-items:baseline;justify-content:center;gap:8px">
+          <span class="num" style="font-size:64px;font-weight:800;line-height:1;color:#1D1A16">{{weeks}}</span>
+          <span style="font-size:20px;font-weight:700;color:#6B6459">{{weeksLabel}}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+        <button type="button" class="press" onClick="{{sl.minus}}" aria-label="One week less" style="width:40px;height:40px;border-radius:50%;border:2px solid #1D1A16;background:#fff;color:#1D1A16;cursor:pointer;font-weight:800;font-size:20px;line-height:1;flex:none">−</button>
+        <button type="button" aria-label="{{sl.label}}" onPointerDown="{{sl.down}}" onPointerMove="{{sl.move}}" onPointerUp="{{sl.up}}" onPointerCancel="{{sl.up}}" onKeyDown="{{sl.key}}" style="flex:1;position:relative;height:40px;border:0;background:transparent;cursor:pointer;padding:0;touch-action:none">
+          <span style="position:absolute;left:0;right:0;top:15px;height:10px;border-radius:5px;background:#FDE6D2"></span>
+          <span style="position:absolute;left:0;top:15px;height:10px;border-radius:5px;background:#FF8418;width:{{sl.fill}}"></span>
+          <span style="position:absolute;top:5px;left:calc({{sl.fill}} - 15px);width:30px;height:30px;border-radius:50%;background:#FF8418;border:3px solid #1D1A16;box-shadow:0 2px 6px rgba(29,26,22,.25)"></span>
+        </button>
+        <button type="button" class="press" onClick="{{sl.plus}}" aria-label="One week more" style="width:40px;height:40px;border-radius:50%;border:2px solid #1D1A16;background:#fff;color:#1D1A16;cursor:pointer;font-weight:800;font-size:20px;line-height:1;flex:none">+</button>
+      </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#6B6459"><span>1 week</span><span>Community avg: 2 weeks</span><span>12+</span></div>
+        <button type="button" class="press" onClick="{{toStory}}" style="border:0;cursor:pointer;font-family:inherit;background:#1D1A16;color:#fff;border-radius:999px;padding:12px 16px 10px;font-weight:700;font-size:15px;min-height:48px">That’s about right</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ true }}">
+      <div class="msg" style="background:#fff;border-radius:22px 22px 22px 6px;padding:12px 16px 10px;font-size:16px;line-height:1.4;box-shadow:0 2px 10px rgba(29,26,22,.05);max-width:88%">Last one: what would you tell a friend about to do this? Just say it like you would to me.</div>
+      <div class="msg" style="align-self:flex-end;max-width:82%;background:#1D1A16;color:#fff;border-radius:22px 22px 6px 22px;padding:10px 16px 8px;font-size:16px;line-height:1.35">honestly the hardest part was the credit thing, I used a guarantor service and paid like 80% of one month. and visit in person!! one listing was fake</div>
+    </sc-if>
+
+    <sc-if value="{{s4}}" hint-placeholder-val="{{ true }}">
+      <div class="msg" style="background:#fff;border-radius:22px 22px 22px 6px;padding:12px 16px 10px;font-size:16px;line-height:1.4;box-shadow:0 2px 10px rgba(29,26,22,.05);max-width:88%">Here’s how I’d share it. Edit anything before it goes out.</div>
+      <div class="msg" style="background:#FDE6D2;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px;border:2px dashed #FF8418">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="width:36px;height:36px;border-radius:50%;background:#fff;color:#8A3B00;display:flex;align-items:center;justify-content:center;font-weight:800">C</span>
+          <div style="flex:1"><div style="font-weight:800;font-size:15px">Camila R.</div><div style="font-size:13px;color:#6B6459">São Paulo → Chicago · {{stars_n}} stars · {{effortPicked}} · {{weeks}} {{weeksLabel}}</div></div>
+        </div>
+        <div style="font-size:16px;line-height:1.4;background:#fff;border-radius:16px;padding:10px 12px 8px">No US credit history? A guarantor service worked for me — budget around 80% of one month’s rent. And always visit in person: one listing I found was fake.</div>
+        <sc-if value="{{notShared}}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:8px">
+            <button type="button" class="press" style="flex:1;border:2px solid #1D1A16;cursor:pointer;font-family:inherit;background:transparent;border-radius:999px;padding:10px 14px 8px;font-weight:700;font-size:15px;min-height:48px;color:#1D1A16">Edit</button>
+            <button type="button" class="press" onClick="{{share}}" style="flex:1;border:0;cursor:pointer;font-family:inherit;background:#1D1A16;color:#fff;border-radius:999px;padding:10px 14px 8px;font-weight:700;font-size:15px;min-height:48px">Share it</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{s5}}" hint-placeholder-val="{{ false }}">
+      <div class="msg" style="background:#1D1A16;color:#fff;border-radius:24px;padding:18px;display:flex;align-items:center;gap:14px">
+        <img src="immus/star.png" alt="" class="party" style="width:56px;height:56px;object-fit:contain;display:block;flex:none">
+        <div><div style="font-weight:800;font-size:17px">Shared with 38 people moving to Chicago</div><div style="font-size:14px;opacity:.8">Housing is now on your profile as “lived it”.</div></div>
+      </div>
+      <a href="Main.dc.html" class="press msg" style="align-self:center;background:#FF8418;color:#1D1A16;border-radius:999px;padding:12px 22px 10px;font-weight:700;font-size:15px">Next topic: Banking</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  slider() {
+    const w = this.state.weeks;
+    const set = (v) => this.setState({ weeks: Math.max(1, Math.min(12, v)) });
+    const from = (e) => { const r = e.currentTarget.getBoundingClientRect(); const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); set(1 + Math.round(x * 11)); };
+    return {
+      fill: Math.round((w - 1) / 11 * 100) + '%', label: 'Weeks: ' + w,
+      down: (e) => { e.stopPropagation(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} this.drag = true; from(e); },
+      move: (e) => { if (this.drag) { e.stopPropagation(); from(e); } },
+      up: () => { this.drag = false; },
+      key: (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); set(w + 1); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); set(w - 1); } },
+      minus: () => set(w - 1), plus: () => set(w + 1)
+    };
+  }
+  constructor(props) {
+    super(props);
+    this.state = { stage: 0, rating: 0, effort: null, weeks: 3, shared: false };
+  }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.t2); }
+  next(stage, delay) { clearTimeout(this.t); this.t = setTimeout(() => { if (this.state.stage < stage) this.setState({ stage }); }, delay); }
+  renderVals() {
+    const sl = this.slider();
+    const st = this.state;
+    const stars = [1, 2, 3, 4, 5].map((n) => ({
+      label: n + ' stars',
+      fill: n <= st.rating ? '#FFB020' : '#fff',
+      stroke: n <= st.rating ? '#B86E00' : '#9A9186',
+      pick: () => { this.setState({ rating: n }); this.next(1, 450); }
+    }));
+    const efforts = ['Super easy', 'Simple', 'Some thinking', 'Pushed me', 'Big learning'].map((label) => ({
+      label,
+      bg: st.effort === label ? '#1D1A16' : '#fff',
+      ink: st.effort === label ? '#fff' : '#1D1A16',
+      pick: () => { this.setState({ effort: label }); this.next(2, 400); }
+    }));
+    const onWeeks = (e) => this.setState({ weeks: Number(e.target.value) });
+    return { sl,
+      stars, efforts,
+      s1: st.stage >= 1, s2: st.stage >= 2, s3: st.stage >= 3, s4: st.stage >= 4, s5: st.shared,
+      weeks: st.weeks, weeksLabel: st.weeks === 1 ? 'week' : 'weeks', onWeeks,
+      stars_n: st.rating || 4, effortPicked: st.effort || 'Simple',
+      toStory: () => { this.setState({ stage: Math.max(st.stage, 3) }); clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ stage: 4 }), 1400); },
+      notShared: !st.shared,
+      share: () => this.setState({ shared: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

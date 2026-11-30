@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Immus — components 5–8</title></head><body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Baloo 2',system-ui,sans-serif;color:#1D1A16}
+*{box-sizing:border-box}
+button{font-family:inherit}
+.lbl{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:15px;margin-bottom:8px}
+.lbl i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#1D1A16;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(-2px)}
+.lbl span{font-weight:500;font-size:13px;color:#6B6459;margin-left:auto}
+.again{border:0;background:#EFE9DF;border-radius:999px;font-weight:700;font-size:13px;padding:6px 12px 4px;cursor:pointer;color:#1D1A16;margin-left:auto}
+.slide{animation:slide .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
+.press{transition:transform .15s ease,background .25s ease,color .25s ease}
+.press:active{transform:scale(.95)}
+.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.burst span{position:absolute;width:9px;height:9px;border-radius:50%;animation:burst .7s ease-out both}
+@keyframes b1{to{transform:translate(-50px,-34px);opacity:0}}@keyframes b2{to{transform:translate(46px,-38px);opacity:0}}@keyframes b3{to{transform:translate(-36px,26px);opacity:0}}@keyframes b4{to{transform:translate(42px,30px);opacity:0}}
+.pinb{transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s ease}
+.ping{position:absolute;inset:-6px;border-radius:999px;border:2px solid #FF3FD3;animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+.open{animation:open .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+.ready{animation:ready .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes ready{0%{transform:scale(.7)}100%{transform:scale(1)}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#FCF8F1;padding:26px 18px;display:flex;flex-direction:column;gap:20px;overflow:hidden">
+
+  <section>
+    <div class="lbl"><i>5</i>{{l5}}<button type="button" class="again" onClick="{{replayCard}}">{{again}}</button></div>
+    <sc-if value="{{cardOn}}">
+      <div class="slide" style="background:#FDE6D2;border-radius:22px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-weight:800;font-size:12px;color:#8A3B00;letter-spacing:.04em;text-transform:uppercase">From 214 members who did this</div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <div style="background:#fff;border-radius:14px;padding:8px 12px 6px"><div style="font-size:19px;font-weight:800;line-height:1">Simple</div><div style="font-size:12px;color:#6B6459">overall effort</div></div>
+          <div style="background:#fff;border-radius:14px;padding:8px 12px 6px"><div style="font-size:19px;font-weight:800;line-height:1">~2 weeks</div><div style="font-size:12px;color:#6B6459">average time</div></div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:8px 12px 6px;font-size:14px;line-height:1.35">“Ask which documents they accept <b>before</b> paying the application fee.”<div style="font-size:12px;color:#6B6459">Lin M. · Lima → Chicago</div></div>
+      </div>
+    </sc-if>
+  </section>
+
+  <section>
+    <div class="lbl"><i>6</i>{{l6}}<span>{{tap}}</span></div>
+    <div style="background:#fff;border:2px solid #1D1A16;border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="width:44px;height:44px;border-radius:50%;background:#FDE6D2;color:#8A3B00;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none">P</span>
+        <div style="flex:1"><div style="font-weight:800;font-size:15px">Paolo V.</div><div style="font-size:12px;color:#6B6459">Barranquilla → Lincoln Park</div></div>
+        <button type="button" class="press" onClick="{{connect}}" style="position:relative;border:0;cursor:pointer;font-weight:700;font-size:14px;border-radius:999px;padding:10px 14px 8px;min-height:44px;background:{{cBg}};color:{{cInk}}">
+          <sc-if value="{{connected}}"><span class="burst" aria-hidden="true" style="position:absolute;left:50%;top:50%"><span style="background:#FF8418;animation-name:b1"></span><span style="background:#FF3FD3;animation-name:b2"></span><span style="background:#2B8CFF;animation-name:b3"></span><span style="background:#FF8418;animation-name:b4"></span></span></sc-if>
+          <span class="{{labelClass}}" style="display:inline-block">{{cLabel}}</span>
+        </button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span style="background:#CDE0F4;color:#003C8C;border-radius:999px;padding:3px 10px 1px;font-size:12px;font-weight:700">Used a foreign bank statement</span>
+        <span style="background:#FCC8E9;color:#8A006B;border-radius:999px;padding:3px 10px 1px;font-size:12px;font-weight:700">Your target area</span>
+        <span style="background:#FDE6D2;color:#8A3B00;border-radius:999px;padding:3px 10px 1px;font-size:12px;font-weight:700">Speaks Spanish</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="lbl"><i>7</i>{{l7}}<span>{{tap}}</span></div>
+    <div style="position:relative;height:118px;border-radius:22px;overflow:hidden;background:#FCC8E9">
+      <div style="position:absolute;right:-40px;top:0;bottom:0;width:110px;background:#9CCBFF;transform:skewX(-8deg)"></div>
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.55) 2px,transparent 2px);background-size:28px 28px"></div>
+      <sc-for list="{{hoods}}" as="h">
+        <button type="button" class="pinb" onClick="{{h.pick}}" style="position:absolute;left:{{h.x}};top:{{h.y}};transform:{{h.scale}};border:0;cursor:pointer;display:flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px 1px 3px;min-height:32px;background:{{h.pinBg}};box-shadow:0 4px 12px rgba(138,0,107,.2)">
+          <sc-if value="{{h.sel}}"><span class="ping"></span></sc-if>
+          <span style="width:24px;height:24px;border-radius:50%;background:#FF3FD3;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center">{{h.members}}</span>
+          <span style="font-weight:700;font-size:12px;color:{{h.pinInk}}">{{h.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <sc-for list="{{chosen}}" as="h">
+      <div class="open" style="margin-top:8px;background:#fff;border:2px solid #FF3FD3;border-radius:18px;padding:10px 14px 8px;display:flex;align-items:center;gap:10px">
+        <div style="flex:1"><div style="font-weight:800;font-size:15px">{{h.name}}</div><div style="font-size:12px;color:#6B6459">{{h.rent}} avg rent · {{h.quote}}</div></div>
+        <span style="background:#FCC8E9;color:#8A006B;border-radius:999px;padding:3px 10px 1px;font-weight:800;font-size:12px">{{h.match}}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <section>
+    <div class="lbl"><i>8</i>{{l8}}<span>{{tap}}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px">
+      <sc-for list="{{chips}}" as="c">
+        <button type="button" class="press" onClick="{{c.pick}}" style="border:2px solid {{c.border}};cursor:pointer;font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px 3px;min-height:36px;background:{{c.bg}};color:{{c.ink}}">{{c.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:8px">
+      <span class="{{nextClass}}" style="width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:{{nextBg}};transition:background .25s ease">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{nextInk}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { card: true, connected: false, sel: 'lp', picked: {} }; }
+  renderVals() {
+    const pt = this.props.lang === 'pt', st = this.state, c = st.connected;
+    const data = [
+      { id: 'lp', name: 'Lincoln Park', x: '20px', y: '16px', rent: '$2,100', members: 12, match: '94% match', quote: '“Leafy and quiet.”' },
+      { id: 'sv', name: 'Streeterville', x: '150px', y: '46px', rent: '$2,345', members: 8, match: '88% match', quote: '“Walk to the lake.”' },
+      { id: 'hp', name: 'Hyde Park', x: '30px', y: '78px', rent: '$1,650', members: 15, match: '81% match', quote: '“Student life.”' }
+    ];
+    const hoods = data.map((h) => { const sel = st.sel === h.id; return { ...h, sel, scale: sel ? 'scale(1.12)' : 'scale(1)', pinBg: sel ? '#1D1A16' : '#fff', pinInk: sel ? '#fff' : '#8A006B',
+      pick: () => this.setState({ sel: sel ? null : h.id }) }; });
+    const L = ['Finding a home', 'Opening a bank account', 'Getting around', 'Making friends', 'The winter'];
+    const chips = L.map((l) => { const on = !!st.picked[l]; return { label: l, bg: on ? '#CDE0F4' : 'transparent', ink: on ? '#003C8C' : '#1D1A16', border: on ? '#2B8CFF' : '#CFC8BD',
+      pick: () => this.setState({ picked: { ...st.picked, [l]: !on } }) }; });
+    const valid = chips.some((x) => st.picked[x.label]);
+    return {
+      l5: pt ? 'Relato da comunidade' : 'Community insight', l6: pt ? 'Pessoa com motivos do match' : 'Match with reasons',
+      l7: pt ? 'Bairro + pin no mapa' : 'Neighborhood + map pin', l8: pt ? 'Chips de seleção' : 'Selection chips',
+      again: pt ? 'De novo' : 'Replay', tap: pt ? 'toque' : 'tap',
+      cardOn: st.card, replayCard: () => { this.setState({ card: false }); setTimeout(() => this.setState({ card: true }), 60); },
+      connected: c, labelClass: c ? 'pop' : '', cLabel: c ? 'Request sent' : 'Connect', cBg: c ? '#1D1A16' : '#FF8418', cInk: c ? '#fff' : '#1D1A16',
+      connect: () => this.setState({ connected: !c }),
+      hoods, chosen: hoods.filter((h) => h.sel),
+      chips, nextBg: valid ? '#FF8418' : '#D9D2C6', nextInk: valid ? '#1D1A16' : '#fff', nextClass: valid ? 'ready' : ''
+    };
+  }
+}
+</script>
+</body></html>
