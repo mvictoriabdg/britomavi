@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Immus — Home, first day</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Baloo 2',system-ui,sans-serif;color:#1D1A16}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit;}
+.scroll::-webkit-scrollbar{display:none}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+.press{transition:transform .15s ease,box-shadow .2s ease}
+.press:active{transform:scale(.96)}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.rise2{animation:rise .5s .12s cubic-bezier(.2,.8,.2,1) both}
+.rise3{animation:rise .5s .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.glow{animation:glow 2.2s ease-out infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.spin{animation:spin 24s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pin{animation:pin 2s ease-in-out infinite}
+@keyframes pin{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.ph{animation:ph .4s ease both}
+@keyframes ph{from{opacity:0;transform:translateY(6px)}}
+.wave{animation:wave 1.6s ease-in-out infinite;transform-origin:70% 70%;display:inline-block}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#FCF8F1;position:relative;overflow:hidden;display:flex;flex-direction:column">
+
+  <div class="scroll" style="flex:1;overflow-y:auto;padding:56px 20px 110px;display:flex;flex-direction:column;gap:26px">
+
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:8px;background:#EFE9DF;color:#1D1A16;border-radius:999px;height:32px;padding:0 14px;line-height:1;font-weight:700;font-size:14px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-6-7 11-3-5z"/><path d="M12 16l3-6"/></svg>
+        São Paulo → Chicago
+      </div>
+      <a href="Person.dc.html" aria-label="Your profile" style="width:40px;height:40px;border-radius:50%;background:#FDE6D2;display:flex;align-items:center;justify-content:center;font-weight:800;color:#8A3B00">C</a>
+    </div>
+
+    <section class="rise" style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:flex-end;gap:12px">
+        <img class="bob" src="immus/sun.png" alt="" style="width:72px;height:72px;object-fit:contain;flex:none">
+        <div style="background:#fff;border-radius:22px 22px 22px 6px;padding:12px 16px 10px;font-size:16px;line-height:1.35;box-shadow:0 2px 10px rgba(29,26,22,.06)">
+          Welcome, Camila! You said finding a home is on your mind, so I lined that up first. Or just ask me anything.
+        </div>
+      </div>
+
+      <a href="Chat.dc.html" class="press" style="display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #1D1A16;border-radius:24px;padding:8px 8px 8px 18px;min-height:56px">
+        <span style="flex:1;color:#6B6459;font-size:16px;overflow:hidden;white-space:nowrap"><span class="ph" style="display:inline-block">{{placeholder}}</span></span>
+        <span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#1D1A16;display:flex;align-items:center;justify-content:center;color:#fff">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </span>
+      </a>
+      <div style="font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6B6459">People in your shoes usually ask</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="Chat.dc.html" class="press" style="display:flex;align-items:center;justify-content:space-between;background:#CDE0F4;color:#003C8C;border-radius:16px;min-height:48px;padding:0 14px;line-height:1.2;font-weight:600;font-size:15px">Can I rent with no US credit history?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="Chat.dc.html" class="press" style="display:flex;align-items:center;justify-content:space-between;background:#CDE0F4;color:#003C8C;border-radius:16px;min-height:48px;padding:0 14px;line-height:1.2;font-weight:600;font-size:15px">What should I do in my first week?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <section class="rise2" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <h2 style="margin:0;font-size:22px;font-weight:800">Start here</h2>
+        <span style="font-size:14px;color:#6B6459">Picked from your answers</span>
+      </div>
+      <a href="Chat.dc.html" class="press" style="display:flex;flex-direction:column;gap:14px;background:#2B8CFF;border-radius:28px;padding:18px;position:relative;overflow:hidden">
+        <img src="immus/star.png" alt="" style="position:absolute;right:-18px;top:-14px;width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,255,255,.95))">
+        <span style="display:inline-flex;align-self:flex-start;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#1D1A16;color:#fff;font-weight:700;font-size:13px;line-height:1">Housing · 5 short talks</span>
+        <span style="font-size:26px;font-weight:800;line-height:1.05;color:#0A1F3D;max-width:240px">How renting works in Chicago</span>
+        <span style="font-size:15px;line-height:1.35;color:#0A1F3D;max-width:270px">Credit checks, deposits, what to ask before paying any fee.</span>
+        <span class="glow" style="display:inline-flex;align-self:flex-start;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#1D1A16;font-weight:700;font-size:15px;line-height:1">Start · 5 min
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <a href="Chat.dc.html" class="press" style="background:#CDE0F4;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:13px;font-weight:700;color:#003C8C">From your answers</span>
+          <span style="font-weight:800;font-size:18px;line-height:1.1;color:#003C8C">Opening a bank account</span>
+          <span style="font-size:13px;color:#003C8C">4 talks · not started</span>
+        </a>
+        <a href="Chat.dc.html" class="press" style="background:#fff;border:2px dashed #CFC8BD;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:13px;font-weight:700;color:#6B6459">10 more topics</span>
+          <span style="font-weight:800;font-size:18px;line-height:1.1">See everything to learn</span>
+          <span style="font-size:13px;color:#6B6459">Transit, healthcare, winter…</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="rise3" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <h2 style="margin:0;font-size:22px;font-weight:800">Say hi to your first match</h2>
+      </div>
+      <div style="background:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 10px rgba(29,26,22,.05)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <a href="Person.dc.html" style="width:52px;height:52px;border-radius:50%;background:#FDE6D2;color:#8A3B00;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none">M</a>
+          <div style="flex:1;min-width:0">
+            <a href="Person.dc.html" style="font-weight:800;font-size:17px;display:block">Maria B.</a>
+            <div style="font-size:14px;color:#6B6459">São Paulo → Hyde Park · 6 mo</div>
+          </div>
+          <button type="button" class="press" onClick="{{toggle}}" style="border:0;cursor:pointer;font-weight:700;font-size:14px;line-height:1;border-radius:999px;height:44px;padding:0 16px;background:{{btnBg}};color:{{btnInk}}">{{btnLabel}}</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start;background:#FDF1E6;border-radius:16px;padding:10px 12px 8px">
+          <img src="immus/sun.png" alt="" style="width:18px;height:18px;object-fit:contain;flex:none;margin-top:2px">
+          <span style="font-size:14px;line-height:1.35;color:#5A2A00">Also from São Paulo, also came for a Master’s, and she remembers exactly what you’re about to go through.</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:0 4px">
+        <div style="display:flex">
+          <span style="width:30px;height:30px;border-radius:50%;background:#FDE6D2;color:#8A3B00;border:2px solid #FCF8F1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">P</span>
+          <span style="width:30px;height:30px;border-radius:50%;background:#FDE6D2;color:#8A3B00;border:2px solid #FCF8F1;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">L</span>
+          <span style="width:30px;height:30px;border-radius:50%;background:#FDE6D2;color:#8A3B00;border:2px solid #FCF8F1;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">R</span>
+        </div>
+        <span style="font-size:14px;color:#6B6459">More matches show up as you learn</span>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <h2 style="margin:0;font-size:22px;font-weight:800">Get to know Chicago</h2>
+        <a href="Explore.dc.html" style="font-size:14px;font-weight:700;color:#8A006B">Open map</a>
+      </div>
+      <a href="Explore.dc.html" class="press" style="display:block;position:relative;height:170px;border-radius:28px;overflow:hidden;background:#FCC8E9">
+        <div style="position:absolute;right:-30px;top:0;bottom:0;width:110px;background:#9CCBFF;transform:skewX(-8deg)"></div>
+        <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.55) 2px,transparent 2px);background-size:34px 34px"></div>
+        <div class="pin" style="position:absolute;left:40px;top:36px;display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;height:32px;padding:0 10px 0 4px;box-shadow:0 4px 12px rgba(138,0,107,.18)">
+          <span style="width:24px;height:24px;border-radius:50%;background:#FF3FD3;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;line-height:1">15</span>
+          <span style="font-weight:700;font-size:13px;color:#8A006B;line-height:1">Hyde Park · near campus</span>
+        </div>
+        <div style="position:absolute;left:16px;bottom:14px;right:16px;display:flex;justify-content:space-between;align-items:flex-end">
+          <span style="background:#1D1A16;color:#fff;border-radius:14px;padding:8px 12px 6px;font-size:14px;font-weight:600;max-width:220px;line-height:1.2">Not sure where to live yet? Start with the areas students pick.</span>
+          <img class="spin" src="immus/sparkle.png" alt="" style="width:52px;height:52px;object-fit:contain">
+        </div>
+      </a>
+    </section>
+  </div>
+
+  <nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:88px;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -6px 24px rgba(29,26,22,.06);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 12px 22px">
+    <a href="HomeFirstDay.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#1D1A16;font-weight:700;font-size:12px">
+      <span style="width:52px;height:32px;border-radius:999px;background:#FF8418;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>Home</a>
+    <a href="Explore.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#6B6459;font-size:12px">
+      <span style="width:52px;height:32px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Explore</a>
+    <a href="Person.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#6B6459;font-size:12px">
+      <span style="width:52px;height:32px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/></svg></span>Meet</a>
+    <a href="Onboarding.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#6B6459;font-size:12px">
+      <span style="width:52px;height:32px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>You</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ph: 0, req: false }; }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ ph: (this.state.ph + 1) % 3 }), 2600); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const phs = ['Ask anything about your move…', 'How cold does it really get?', 'Do I need a car in Chicago?'];
+    const r = this.state.req;
+    return {
+      placeholder: phs[this.state.ph],
+      btnLabel: r ? 'Wave sent' : 'Say hi',
+      btnBg: r ? '#EFE9DF' : '#FF8418',
+      btnInk: r ? '#6B6459' : '#1D1A16',
+      toggle: () => this.setState({ req: !r })
+    };
+  }
+}
+</script>
+</body>
+</html>

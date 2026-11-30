@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Immus — Conversation: Housing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Baloo 2',system-ui,sans-serif;color:#1D1A16}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit;}
+.scroll::-webkit-scrollbar{display:none}
+.msg{animation:msg .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes msg{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.dot{width:7px;height:7px;border-radius:50%;background:#8A3B00;display:inline-block;animation:dot 1s infinite}
+.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.think{animation:think 1s ease-in-out infinite}
+@keyframes think{50%{transform:rotate(12deg) scale(1.06)}}
+.press{transition:transform .15s ease,background .2s ease}
+.press:active{transform:scale(.96)}
+.pop{animation:pop .3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.4)}}
+.bar{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.open{animation:open .3s ease both}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#FCF8F1;position:relative;overflow:hidden;display:flex;flex-direction:column">
+
+  <header style="padding:54px 16px 12px;display:flex;align-items:center;gap:10px;background:#FCF8F1;border-bottom:1px solid #EFE6D8">
+    <a href="Main.dc.html" aria-label="Back to home" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <div class="{{mascotClass}}" style="width:40px;height:40px;flex:none">
+      <img src="immus/sun.png" alt="" style="width:40px;height:40px;object-fit:contain;display:block;">
+    </div>
+    <div style="flex:1">
+      <div style="font-weight:800;font-size:17px;line-height:1.1">Housing</div>
+      <div style="font-size:13px;color:#6B6459">{{headerStatus}}</div>
+    </div>
+    <div style="display:flex;gap:4px" aria-label="3 of 5 learned">
+      <span style="width:14px;height:6px;border-radius:3px;background:#2B8CFF"></span>
+      <span style="width:14px;height:6px;border-radius:3px;background:#2B8CFF"></span>
+      <span style="width:14px;height:6px;border-radius:3px;background:#2B8CFF"></span>
+      <span style="width:14px;height:6px;border-radius:3px;background:#EFE6D8"></span>
+      <span style="width:14px;height:6px;border-radius:3px;background:#EFE6D8"></span>
+    </div>
+  </header>
+
+  <div class="scroll" style="flex:1;overflow-y:auto;padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px">
+
+    <div class="msg" style="align-self:flex-end;max-width:80%;background:#1D1A16;color:#fff;border-radius:22px 22px 6px 22px;padding:10px 16px 8px;font-size:16px;line-height:1.35">
+      How do I rent an apartment if I don’t have a US credit history?
+    </div>
+
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+      <div class="msg" style="max-width:88%;background:#fff;border-radius:22px 22px 22px 6px;padding:12px 16px 10px;font-size:16px;line-height:1.4;box-shadow:0 2px 10px rgba(29,26,22,.05)">
+        This surprises almost everyone. Landlords here check your <b>credit score</b>, but there are workarounds. First, three words you’ll hear a lot:
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+          <sc-for list="{{terms}}" as="t" hint-placeholder-count="3">
+            <button type="button" class="press" onClick="{{t.pick}}" style="border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:8px 12px 6px;min-height:36px;background:{{t.bg}};color:{{t.ink}}">{{t.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{termOpen}}" hint-placeholder-val="{{ false }}">
+          <div class="open" style="margin-top:10px;background:#CDE0F4;color:#003C8C;border-radius:14px;padding:10px 12px 8px;font-size:15px;line-height:1.35">{{termText}}</div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{s2}}" hint-placeholder-val="{{ true }}">
+      <div class="msg" style="max-width:92%;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 2px 10px rgba(29,26,22,.05);display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div style="font-weight:800;font-size:16px">Documents landlords usually ask for</div>
+          <div style="font-size:13px;color:#6B6459">{{docsDone}}/3</div>
+        </div>
+        <div style="height:6px;border-radius:3px;background:#EFE6D8;overflow:hidden"><div class="bar" style="height:6px;border-radius:3px;background:#2B8CFF;width:{{docsPct}}"></div></div>
+        <sc-for list="{{docs}}" as="d" hint-placeholder-count="3">
+          <button type="button" class="press" onClick="{{d.toggle}}" style="border:0;cursor:pointer;font-family:inherit;text-align:left;background:{{d.bg}};border-radius:14px;padding:10px 12px 8px;display:flex;gap:10px;align-items:center;min-height:52px">
+            <span style="width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid #1D1A16;background:{{d.check}}">
+              <sc-if value="{{d.done}}" hint-placeholder-val="{{ false }}"><svg class="pop" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></sc-if>
+            </span>
+            <span style="flex:1">
+              <span style="display:block;font-weight:700;font-size:15px;color:#1D1A16">{{d.name}}</span>
+              <span style="display:block;font-size:13px;color:#6B6459">{{d.hint}}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ true }}">
+      <div class="msg" style="max-width:92%;background:#FDE6D2;border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#8A3B00;letter-spacing:.04em;text-transform:uppercase">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/></svg>
+          From 214 members who did this
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <div style="background:#fff;border-radius:14px;padding:10px 12px 8px"><div style="font-size:22px;font-weight:800;line-height:1">Simple</div><div style="font-size:13px;color:#6B6459">overall effort</div></div>
+          <div style="background:#fff;border-radius:14px;padding:10px 12px 8px"><div style="font-size:22px;font-weight:800;line-height:1">~2 weeks</div><div style="font-size:13px;color:#6B6459">average time</div></div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:10px 12px 8px;font-size:15px;line-height:1.4">
+          “Ask which documents they accept <b>before</b> paying the application fee. Mine didn’t take my Peruvian bank statement and kept the $100.”
+          <div style="font-size:13px;color:#6B6459;margin-top:4px">Lin M. · Lima → Chicago</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{s4}}" hint-placeholder-val="{{ true }}">
+      <div class="msg" style="max-width:92%;display:flex;flex-direction:column;gap:8px">
+        <div style="background:#fff;border-radius:22px 22px 22px 6px;padding:12px 16px 10px;font-size:16px;line-height:1.4;box-shadow:0 2px 10px rgba(29,26,22,.05)">Want to hear it from someone who just did it? Paolo is a great match for this step.</div>
+        <div style="background:#fff;border:2px solid #1D1A16;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <a href="Person.dc.html" style="width:48px;height:48px;border-radius:50%;background:#FDE6D2;color:#8A3B00;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px">P</a>
+            <div style="flex:1"><a href="Person.dc.html" style="font-weight:800;font-size:16px;display:block">Paolo V.</a><div style="font-size:13px;color:#6B6459">Barranquilla → Lincoln Park</div></div>
+            <button type="button" class="press" onClick="{{connect}}" style="border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:10px 14px 8px;min-height:44px;background:{{cBg}};color:{{cInk}}">{{cLabel}}</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span style="background:#CDE0F4;color:#003C8C;border-radius:999px;padding:4px 10px 2px;font-size:13px;font-weight:700">Used a foreign bank statement</span>
+            <span style="background:#FCC8E9;color:#8A006B;border-radius:999px;padding:4px 10px 2px;font-size:13px;font-weight:700">Your target area</span>
+            <span style="background:#FDE6D2;color:#8A3B00;border-radius:999px;padding:4px 10px 2px;font-size:13px;font-weight:700">Speaks Spanish</span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}">
+      <div style="align-self:flex-start;background:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:4px;box-shadow:0 2px 10px rgba(29,26,22,.05)" aria-label="Immus is typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </sc-if>
+  </div>
+
+  <div style="padding:10px 16px 28px;background:#FCF8F1;display:flex;flex-direction:column;gap:10px;border-top:1px solid #EFE6D8">
+    <div class="scroll" style="display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px">
+      <a href="Explore.dc.html" class="press" style="flex:none;background:#FCC8E9;color:#8A006B;border-radius:999px;padding:8px 14px 6px;font-weight:700;font-size:14px">Show areas in my budget</a>
+      <a href="Review.dc.html" class="press" style="flex:none;background:#1D1A16;color:#fff;border-radius:999px;padding:8px 14px 6px;font-weight:700;font-size:14px">I’ve signed my lease</a>
+      <button type="button" class="press" onClick="{{replay}}" style="flex:none;border:0;cursor:pointer;font-family:inherit;background:#CDE0F4;color:#003C8C;border-radius:999px;padding:8px 14px 6px;font-weight:700;font-size:14px">What’s a guarantor service?</button>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #1D1A16;border-radius:24px;padding:6px 6px 6px 16px;min-height:52px">
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Message</span>
+      <input type="text" placeholder="Ask a follow-up…" style="flex:1;border:0;outline:0;font-family:inherit;font-size:16px;background:transparent;color:#1D1A16;min-width:0">
+      <button type="button" aria-label="Send" style="width:40px;height:40px;border-radius:50%;border:0;background:#1D1A16;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </label>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, term: null, docs: { id: true }, connected: false };
+  }
+  componentDidMount() { this.play(); }
+  componentWillUnmount() { (this.timers || []).forEach(clearTimeout); }
+  play() {
+    (this.timers || []).forEach(clearTimeout);
+    this.setState({ step: 0 });
+    this.timers = [1, 2, 3, 4].map((n) => setTimeout(() => this.setState({ step: n }), 900 + n * 1100));
+  }
+  renderVals() {
+    const s = this.state.step;
+    const defs = {
+      credit: { label: 'Credit score', text: 'A number (300–850) that shows how reliably you pay bills in the US. New arrivals start with none, not a bad one.' },
+      guarantor: { label: 'Guarantor', text: 'Someone (or a paid service) who promises to pay your rent if you can’t. Often accepted instead of a credit score.' },
+      deposit: { label: 'Security deposit', text: 'Money held by the landlord, usually 1–2 months of rent, returned when you move out in good shape.' }
+    };
+    const terms = Object.keys(defs).map((k) => ({
+      label: defs[k].label,
+      bg: this.state.term === k ? '#003C8C' : '#CDE0F4',
+      ink: this.state.term === k ? '#fff' : '#003C8C',
+      pick: () => this.setState({ term: this.state.term === k ? null : k })
+    }));
+    const list = [
+      { id: 'id', name: 'Passport + visa / I-20', hint: 'Usually same day' },
+      { id: 'funds', name: 'Proof of funds', hint: 'Ask if foreign banks are OK' },
+      { id: 'letter', name: 'Enrollment or offer letter', hint: 'From your school or employer' }
+    ];
+    const docs = list.map((d) => {
+      const done = !!this.state.docs[d.id];
+      return { ...d, done, bg: done ? '#EAF2FC' : '#F6F1E9', check: done ? '#1D1A16' : '#fff',
+        toggle: () => this.setState({ docs: { ...this.state.docs, [d.id]: !done } }) };
+    });
+    const doneCount = docs.filter((d) => d.done).length;
+    const c = this.state.connected;
+    return {
+      s1: s >= 1, s2: s >= 2, s3: s >= 3, s4: s >= 4,
+      typing: s < 4,
+      mascotClass: s < 4 ? 'think' : '',
+      headerStatus: s < 4 ? 'Immus is thinking…' : '3 of 5 learned',
+      terms,
+      termOpen: !!this.state.term,
+      termText: this.state.term ? defs[this.state.term].text : '',
+      docs, docsDone: doneCount, docsPct: Math.round((doneCount / 3) * 100) + '%',
+      cLabel: c ? 'Request sent' : 'Connect',
+      cBg: c ? '#EFE9DF' : '#FF8418',
+      cInk: c ? '#6B6459' : '#1D1A16',
+      connect: () => this.setState({ connected: !c }),
+      replay: () => this.play()
+    };
+  }
+}
+</script>
+</body>
+</html>
