@@ -33,22 +33,25 @@ Todo o site funciona em português e em inglês.
 
 | | Projeto | Sobre |
 |---|---|---|
-| 01 | **Domi** · QuintoAndar | Inteligência artificial para automatizar a operação imobiliária |
-| 02 | **Marketplace** · QuintoAndar | Cadastro self-service que leva imobiliárias ao Marketplace em horas, ao invés de dias |
+| 01 | **Domi** · QuintoAndar 🔒 | Inteligência artificial para automatizar a operação imobiliária |
+| 02 | **Marketplace** · QuintoAndar 🔒 | Cadastro self-service que leva imobiliárias ao Marketplace em horas, ao invés de dias |
 | 03 | **LiveOps** · Wildlife | Plataforma para criar e lançar ofertas e eventos nos jogos |
 | 04 | **Immus** · Northwestern | Assistente de IA para acolher e apoiar quem está se mudando de país |
+
+🔒 Os projetos do QuintoAndar estão sob NDA. O conteúdo deles fica criptografado neste repositório e no site, e só abre com senha. Para pedir a senha, me chama no [LinkedIn](https://www.linkedin.com/in/mariavgoncalves/).
 
 ## Como foi feito
 
 - HTML, CSS e JavaScript puros, sem framework.
 - [three.js](https://threejs.org) para o túnel; as capas são desenhadas em canvas e viram textura.
 - Web Audio para os sons da abertura.
+- Web Crypto (AES-GCM) para abrir os cases sob NDA direto no navegador, sem servidor.
 - Um script em Python (`build.py`) junta tudo num único `index.html`, pronto para publicar.
 - Publicado no [Netlify](https://netlify.com).
 
 ```
 src/          código-fonte: página principal, um módulo por case, imagens e sons
-public/       site gerado, que é o que vai pro ar
+public/       site gerado, que é o que vai pro ar (locked/ guarda os cases sob NDA, criptografados)
 build.py      gera public/index.html a partir de src/
 ```
 

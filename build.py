@@ -18,8 +18,42 @@ lo=open(S+'/liveops/case.js').read()
 for f in sorted(os.listdir(S+'/liveops')):
     if f.endswith('.jpg') or f.endswith('.mp4'):lo=lo.replace('liveops/'+f,uri(S+'/liveops/'+f,'video/mp4' if f.endswith('mp4') else 'image/jpeg'))
 html=html.replace('<script src="liveops/case.js"></script>','<script>'+lo+'</script>')
-html=html.replace('<script src="domi/case.js"></script>','<script>'+open(S+'/domi/case.js').read().replace('</script','<\\/script')+'</script>')
-html=html.replace('<script src="marketplace/case.js"></script>','<script>'+open(S+'/marketplace/case.js').read().replace('</script','<\\/script')+'</script>')
+# Domi e Marketplace estão sob NDA: o código e as imagens vão criptografados (AES-GCM, chave
+# derivada da senha com PBKDF2) para public/locked/*.bin. No HTML fica só um "stub" com capa e chip.
+# A senha vem de MAVI_LOCK_PW ou do arquivo lock.pw (só no repositório privado). Sem as fontes
+# (repositório público), os .bin já gerados são mantidos.
+import hashlib,hmac
+LOCK=os.path.join(ROOT,'public','locked');os.makedirs(LOCK,exist_ok=True)
+pw=os.environ.get('MAVI_LOCK_PW') or (open(os.path.join(ROOT,'lock.pw')).read().strip() if os.path.exists(os.path.join(ROOT,'lock.pw')) else None)
+def seal(name,code):
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    from cryptography.hazmat.primitives import hashes
+    data=code.encode()
+    d=hmac.new(pw.encode(),data,hashlib.sha256).digest()  # determinístico: mesmo conteúdo, mesmo arquivo
+    salt,iv=d[:16],d[16:28]
+    key=PBKDF2HMAC(algorithm=hashes.SHA256(),length=32,salt=salt,iterations=200000).derive(pw.encode())
+    open(os.path.join(LOCK,name+'.bin'),'wb').write(salt+iv+AESGCM(key).encrypt(iv,data,None))
+if os.path.exists(S+'/domi/case.js') and os.path.exists(S+'/marketplace/case.js'):
+    assert pw, 'defina MAVI_LOCK_PW ou crie lock.pw'
+    mk=open(S+'/marketplace/case.js').read()
+    dm=open(S+'/domi/case.js').read();M=S+'/domi/media'
+    A={f:uri(M+'/'+f,'video/mp4' if f.endswith('mp4') else 'image/jpeg') for f in sorted(os.listdir(M)) if not f.startswith('.')}
+    assert "SRC.v[k].replace('.mp4','.jpg')" in dm and 'const T={' in dm
+    dm=dm.replace("SRC.v[k].replace('.mp4','.jpg')","SRC.vp[k]")
+    dm=dm.replace('const T={','const __A='+json.dumps(A)+';(function(){const f=s=>__A[s.slice(D.length)]||s;for(const k in SRC)if(typeof SRC[k]==="string")SRC[k]=f(SRC[k]);SRC.evo=SRC.evo.map(f);SRC.vp={};for(const k in SRC.v){SRC.vp[k]=__A[SRC.v[k].slice(D.length).replace(".mp4",".jpg")];SRC.v[k]=f(SRC.v[k])}})();\nconst T={',1)
+    assert "'domi/" not in dm.replace("const D='domi/'","")
+    seal('marketplace',mk);seal('domi',dm)
+    logo=re.search(r'"logo": "(data:image/[^"]+)"',mk).group(1)
+    def tv(code,k):
+        m=re.search(k+r":\{pt:'([^']*)',en:'([^']*)'\}",code);return {'pt':m.group(1),'en':m.group(2)}
+    stub=('window.MARKETPLACE={locked:true,SRC:{logo:%s,cover:""},T:{cover:%s,chip:%s}};'
+          'window.DOMI={locked:true,SRC:{},T:{cover:%s,chip:%s}};')%(json.dumps(logo),json.dumps(tv(mk,'cover')),json.dumps(tv(mk,'chip')),json.dumps(tv(dm,'cover')),json.dumps(tv(dm,'chip')))
+    open(S+'/locked-stubs.js','w').write('/* gerado pelo build.py: capas dos cases sob NDA */\n'+stub+'\n')
+for n in ['marketplace','domi']:assert os.path.exists(os.path.join(LOCK,n+'.bin')),n
+stub=open(S+'/locked-stubs.js').read()
+html=html.replace('<script src="domi/case.js"></script>','')
+html=html.replace('<script src="marketplace/case.js"></script>','<script>'+stub+'</script>')
 assert 'liveops/' not in html.replace('/* case LiveOps','')
 assert 'immus/dc.js' not in html and 'immus/case.js' not in html
 html=html.replace("'immus/cover-phones.jpg'",json.dumps(uri(S+'/immus/cover-phones.jpg','image/jpeg')))

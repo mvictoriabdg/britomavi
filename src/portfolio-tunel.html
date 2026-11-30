@@ -165,6 +165,30 @@ html.reading .scan{opacity:0}
 .ab-c svg{width:26px;height:26px}
 .ab-ic{display:inline-grid;place-items:center;width:26px;height:26px;border:1.5px solid currentColor;border-radius:5px;font:700 14px/1 "Inter Tight",sans-serif}
 .ab-ic img{width:26px;height:26px;display:block}
+#lock{position:fixed;inset:0;z-index:45;overflow-y:auto;background:#050505;opacity:0;pointer-events:none;transition:opacity .9s ease;display:grid;place-items:center}
+#lock::before{content:"";position:fixed;inset:0;background-image:linear-gradient(#4a3a2c66 1px,transparent 1px),linear-gradient(90deg,#4a3a2c66 1px,transparent 1px);background-size:44px 44px;background-position:center;transform:scale(1.6);opacity:0;transition:transform 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease;pointer-events:none}
+#lock.on{opacity:1;pointer-events:auto}#lock.on::before{transform:scale(1);opacity:1}
+.lk-w{position:relative;width:min(560px,calc(100vw - 48px));margin:110px 0 70px;opacity:0;transform:translateY(14px);transition:opacity .9s ease .35s,transform .9s ease .35s}
+#lock.on .lk-w{opacity:1;transform:none}
+.lk{background:#050505;border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:clamp(26px,5vw,44px)}
+.lk-k{display:flex;align-items:center;gap:10px;font:500 12px/1 "Roboto Condensed","Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a49d92;margin-bottom:22px}
+.lk-k svg{width:16px;height:16px}
+.lk h2{margin:0 0 14px;font:italic 400 clamp(36px,6.4vw,56px)/1.02 "Instrument Serif",serif;color:var(--ink);text-shadow:3px 3px 0 #f2eee629}
+.lk p{margin:0 0 28px;font:400 17px/1.6 "Source Serif 4",serif;color:#d8d2c7}
+.lk form{display:flex;gap:10px}
+.lk input{flex:1;min-width:0;height:52px;padding:0 16px;background:#0d0c0b;border:1.5px solid #f2eee659;border-radius:0;color:var(--ink);font:400 16px/1 "Inter Tight",sans-serif;outline:none;transition:border-color .2s}
+.lk input:focus{border-color:var(--ink)}
+.lk input::placeholder{color:#6b665e}
+.lk form button{height:52px;padding:0 22px;background:var(--ink);color:#050505;border:1.5px solid var(--ink);font:600 15px/1 "Inter Tight",sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.lk form button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 #f2eee659}
+.lk form button:disabled{opacity:.6;cursor:progress;transform:none;box-shadow:none}
+.lk-e{min-height:20px;margin-top:10px;font:500 14px/1.4 "Inter Tight",sans-serif;color:#ff8a7a}
+.lk.shake{animation:lkshake .4s}
+@keyframes lkshake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.lk-li{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding-top:22px;border-top:1px solid #f2eee640;width:100%;color:var(--ink);font:500 15px/1 "Inter Tight",sans-serif;text-decoration:none}
+.lk-li .ab-ic{width:22px;height:22px;font-size:12px}
+.lk-li:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+#lkBack{display:block;margin:30px auto 0;background:none;border:0;padding:10px 0;font:inherit;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}
 #back{margin-top:36px;background:none;border:0;padding:10px 0;font:inherit;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px}
 html.aboutmode #gl{transition:opacity 1.4s ease,transform 2s ease;opacity:0;transform:scale(1.15)}
 .pill{pointer-events:auto;font-size:14px;background:#ffffff12;border:1px solid #ffffff26;border-radius:999px;min-height:44px;padding:0 18px}
@@ -374,6 +398,7 @@ html.aboutmode #gl{transition:opacity 1.4s ease,transform 2s ease;opacity:0;tran
 <button id="hud" type="button"><small id="hudn"></small><strong id="hudt"></strong><em data-i="tap"></em></button>
 <div id="bar"><b id="barf"></b></div>
 <div id="pcur" aria-hidden="true"></div>
+<div id="lock" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lkT"><div class="lk-w"><div class="lk"><div class="lk-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>NDA · <span id="lkName"></span></span></div><h2 id="lkT" data-i="lkT"></h2><p data-i="lkP"></p><form id="lkF" autocomplete="off"><input id="lkPw" type="password" name="password" autocomplete="current-password" aria-label="Senha" required><button id="lkGo" type="submit" data-i="lkGo"></button></form><div class="lk-e" id="lkErr" role="alert"></div><a class="lk-li" href="https://www.linkedin.com/in/mariavgoncalves/" target="_blank" rel="noopener"><span class="ab-ic">in</span><span data-i="lkLi"></span></a></div><button id="lkBack" class="lk-back" type="button" data-i="back"></button></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-hidden="true"><div id="lbBox"></div><button id="lbX" type="button" aria-label="Fechar">✕</button></div>
 <div id="top"><div id="nav"><button id="me" type="button" aria-expanded="false">Mavi</button><div id="menu"><button type="button" id="goAbout" data-i="about"></button><span class="soon"><span data-i="books"></span> <small data-i="soonT"></small></span></div></div><button id="snd" class="pill" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="lang" class="pill" type="button"></button></div>
 
@@ -432,12 +457,13 @@ const STR={
  hint:{pt:'Role para entrar no túnel',en:'Scroll to enter the tunnel'},
  endh:{pt:'Fim do túnel.',en:'End of the tunnel.'},endp:{pt:'Sobre mim ↓',en:'About me ↓'},
  tap:{pt:'Toque para abrir',en:'Tap to open'},about:{pt:'Sobre',en:'About'},books:{pt:'Livros',en:'Books'},soonT:{pt:'em breve',en:'soon'},back:{pt:'Voltar ao túnel',en:'Back to the tunnel'},
+ lkT:{pt:'Este projeto está sob NDA.',en:'This project is under NDA.'},lkP:{pt:'Me manda uma DM no LinkedIn que eu te envio a senha.',en:'DM me on LinkedIn and I’ll send you the password.'},lkGo:{pt:'Entrar →',en:'Enter →'},lkLi:{pt:'Pedir a senha no LinkedIn ↗',en:'Ask for the password on LinkedIn ↗'},lkPh:{pt:'Senha',en:'Password'},lkBad:{pt:'Senha incorreta. Tenta de novo?',en:'Wrong password. Try again?'},lkNet:{pt:'Não consegui abrir agora. Tenta de novo?',en:'Couldn’t open it right now. Try again?'},lkWait:{pt:'Abrindo…',en:'Opening…'},
  abT:{pt:'<p>Cresci em meio a histórias, livros, revistas, rádios e televisão. Filha de um jornalista e radialista, e de uma advogada e leitora, desde cedo fui fascinada pelas diferentes formas de interpretar e me expressar no mundo. Passei boa parte da minha infância entre aulas de balé, artes, pintura, muitos livros e horas em frente ao computador, inventando coisas.</p><p>Por muito tempo, acreditei que tudo isso eram apenas hobbies. Sem saber muito bem o que fazer com esse meu lado criativo, escolhi a engenharia pelas possibilidades que ela me traria e me formei pela Unicamp.</p><p>Comecei minha trajetória profissional em uma área de negócios em uma big tech. Foi nesse universo que despertou em mim a vontade de não apenas entender como as coisas funcionavam, mas de construí-las. Mal sabia eu que já fazia isso desde sempre.</p><p>Há 8 anos encontrei o Design. Desde então, transitei por diferentes indústrias, mas sempre com um pé na tecnologia e outro na resolução de problemas complexos. Das fintechs, quando elas ainda começavam a ganhar espaço no Brasil, aos agentes de IA e experiências conversacionais, tenho me interessado especialmente por aquilo que ainda está tomando forma. Gosto de explorar territórios em que existem mais perguntas do que respostas.</p><p>Essa curiosidade também me levou a fazer um mestrado em Engineering Design and Innovation na Northwestern University e, até hoje, me faz buscar novos conhecimentos, referências e formas de criar.</p><p>Para mim, o design é o lugar onde todos esses interesses se encontram. É uma forma de exercitar minha curiosidade, dar sentido à complexidade e materializar aquilo que ainda existe apenas no campo das ideias.</p>',en:'<p>I grew up surrounded by stories, books, magazines, radios and television. The daughter of a journalist and radio broadcaster, and of a lawyer and avid reader, I was fascinated early on by the many ways of interpreting the world and expressing myself in it. I spent much of my childhood between ballet, art and painting classes, lots of books and hours in front of the computer, inventing things.</p><p>For a long time, I believed all of this was just a hobby. Not quite knowing what to do with my creative side, I chose engineering for the possibilities it would open, and graduated from Unicamp.</p><p>I began my career in a business role at a big tech company. It was there that I discovered the urge not only to understand how things worked, but to build them. Little did I know I had been doing that all along.</p><p>Eight years ago, I found Design. Since then, I have moved across different industries, always with one foot in technology and the other in solving complex problems. From fintechs, back when they were just starting to grow in Brazil, to AI agents and conversational experiences, I have been especially drawn to what is still taking shape. I like exploring territory where there are more questions than answers.</p><p>That curiosity also led me to a master’s in Engineering Design and Innovation at Northwestern University, and it still drives me to seek new knowledge, references and ways of creating.</p><p>To me, design is where all these interests meet. It is a way to exercise my curiosity, make sense of complexity and give form to what still exists only as an idea.</p>'},enter:{pt:'Entrar',en:'Enter'},enterS:{pt:'com som',en:'with sound'},replay:{pt:'Rever abertura',en:'Replay intro'},
  note:{pt:'Projetos de exemplo, exceto o Immus',en:'Sample projects, except Immus'},close:{pt:'Fechar',en:'Close'},
  magImmus:{pt:'',en:''},magReal:{pt:'',en:''},magFake:{pt:'',en:''}
 };
 let lang='pt';try{lang=localStorage.getItem('lang')||((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en')}catch(e){}
-function applyLang(){document.documentElement.lang=lang==='pt'?'pt-BR':'en';document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=STR[el.dataset.i][lang]});$('lang').textContent=lang==='pt'?'EN':'PT';$('lang').setAttribute('aria-label',lang==='pt'?'Switch to English':'Mudar para português');$('magnote').textContent=STR[curCase===0?'magImmus':curCase<=3?'magReal':'magFake'][lang]}
+function applyLang(){document.documentElement.lang=lang==='pt'?'pt-BR':'en';const lp=$('lkPw');if(lp){lp.placeholder=STR.lkPh[lang];lp.setAttribute('aria-label',STR.lkPh[lang])}document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=STR[el.dataset.i][lang]});$('lang').textContent=lang==='pt'?'EN':'PT';$('lang').setAttribute('aria-label',lang==='pt'?'Switch to English':'Mudar para português');$('magnote').textContent=STR[curCase===0?'magImmus':curCase<=3?'magReal':'magFake'][lang]}
 
 /* estática */
 const sts=[...document.querySelectorAll('.st')].map((c,k)=>{c.width=120;c.height=120;return {c,x:c.getContext('2d'),off:k*37}});let staticOn=false;
@@ -632,7 +658,27 @@ function turn(dir){
 function fitCols(){book.querySelectorAll('.cols').forEach(c=>{c.classList.remove('onecol');if(c.scrollWidth>c.clientWidth+2)c.classList.add('onecol')})}
 function moreCue(){book.querySelectorAll('.dm-story .scrollin').forEach(sc=>{if(sc.closest('.leaf'))return;const up=()=>sc.classList.toggle('more',sc.scrollHeight-sc.clientHeight-sc.scrollTop>6);up();if(!sc.__mc){sc.__mc=1;sc.addEventListener('scroll',up,{passive:true})}})}
 function mountPh(){requestAnimationFrame(fitCols);setTimeout(moreCue,350);if(curCase===0&&window.IMMUS)IMMUS.mount(book,lang);if(curCase===1&&window.LIVEOPS)LIVEOPS.mount(book,lang);if(curCase===2&&window.MARKETPLACE)MARKETPLACE.mount(book,lang);if(curCase===3&&window.DOMI)DOMI.mount(book,lang)}
+const isLocked=i=>(i===2&&window.MARKETPLACE&&MARKETPLACE.locked)||(i===3&&window.DOMI&&DOMI.locked);
+let lockI=-1,lockEnd=false,lockOn=false;
+async function lkDec(name,pw){const r=await fetch('locked/'+name+'.bin');if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());const E=new TextEncoder();
+  const base=await crypto.subtle.importKey('raw',E.encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let out;try{out=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))}catch(e){throw new Error('bad')}return new TextDecoder().decode(out)}
+function lkRun(code){return new Promise((res,rej)=>{const u=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),s=document.createElement('script');s.src=u;s.onload=()=>{URL.revokeObjectURL(u);res()};s.onerror=rej;document.head.appendChild(s)})}
+let lkPromise=null;
+async function unlockCases(pw){const [m,d]=await Promise.all([lkDec('marketplace',pw),lkDec('domi',pw)]);await lkRun(m);await lkRun(d);try{sessionStorage.setItem('mvLk',pw)}catch(e){}}
+function showLock(i,atEnd){lockI=i;lockEnd=atEnd;lockOn=true;$('lkName').textContent=i===3?'Domi':'Marketplace QuintoAndar';$('lkErr').textContent='';$('lkPw').value='';$('lkGo').disabled=false;$('lkGo').innerHTML=STR.lkGo[lang];
+  const l=$('lock');l.setAttribute('aria-hidden','false');l.scrollTop=0;l.classList.add('on');document.documentElement.classList.add('locked');['hud','bar','hint'].forEach(k=>{const e=$(k);if(e)e.classList.remove('on')});
+  setTimeout(()=>{if(lockOn&&matchMedia('(pointer:fine)').matches)$('lkPw').focus({preventScroll:true})},700)}
+function hideLock(){if(!lockOn)return;lockOn=false;const l=$('lock');l.classList.remove('on');l.setAttribute('aria-hidden','true');if(ready&&!magOpen&&!aboutOn)document.documentElement.classList.remove('locked')}
+$('lkBack').addEventListener('click',hideLock);
+addEventListener('keydown',e=>{if(lockOn&&e.key==='Escape'){e.stopImmediatePropagation();hideLock()}},true);
+$('lkF').addEventListener('submit',async e=>{e.preventDefault();const pw=$('lkPw').value.trim();if(!pw)return;const btn=$('lkGo');btn.disabled=true;btn.innerHTML=STR.lkWait[lang];$('lkErr').textContent='';
+  try{await unlockCases(pw);hideLock();openCase(lockI,lockEnd)}
+  catch(err){btn.disabled=false;btn.innerHTML=STR.lkGo[lang];$('lkErr').textContent=err.message==='bad'?STR.lkBad[lang]:STR.lkNet[lang];const box=document.querySelector('.lk');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');$('lkPw').select()}});
 async function openCase(i,atEnd){
+  if(isLocked(i)){if(magOpen)closeCase();let pw=null;try{pw=sessionStorage.getItem('mvLk')}catch(e){}
+    if(pw){try{await unlockCases(pw)}catch(e){try{sessionStorage.removeItem('mvLk')}catch(_){}}}
+    if(isLocked(i)){showLock(i,atEnd);return}}
   audio();curCase=i;applyLang();pages=buildCase(i);single=isSingle();view=atEnd?nViews()-1:0;busy=false;render();
   magOpen=true;$('mag').classList.add('on');document.documentElement.classList.add('locked','reading');
   await sleep(850);if(magOpen&&view===0&&curCase===i)turn(1);
