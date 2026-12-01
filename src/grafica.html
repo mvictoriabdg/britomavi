@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavi · tiragem (protótipo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f2eee6;--bg:#070605;--rowH:clamp(260px,46vh,440px);--copyW:clamp(118px,13vw,176px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#scroll{height:520vh}
+.stage{position:fixed;inset:0;overflow:hidden;perspective:1300px;perspective-origin:50% 40%}
+/* luz quente do teto e sombra nas bordas */
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:radial-gradient(120% 70% at 50% 38%,transparent 35%,#070605d9 78%,#070605 100%)}
+.machine{position:absolute;left:50%;top:0;width:max(1500px,180vw);transform-style:preserve-3d;
+  transform:translate3d(-50%,var(--y,0px),0) rotateX(12deg) rotateZ(-5deg);will-change:transform}
+/* estrutura: colunas de metal diagonais, como na alceadeira */
+.strut{position:absolute;top:-40vh;bottom:-40vh;width:26px;border-radius:3px;z-index:3;
+  background:linear-gradient(90deg,#1a1917,#4b4843 30%,#2a2826 55%,#121110);box-shadow:0 0 30px #000c}
+.strut::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 120px,#0008 120px 124px,transparent 124px 240px)}
+.deck{position:relative;height:var(--rowH);transform-style:preserve-3d}
+.tray{position:absolute;left:0;right:0;top:18%;height:64%;overflow:hidden;
+  background:linear-gradient(180deg,#0d0c0b,#1c1a18 70%,#0b0a09);box-shadow:inset 0 18px 30px #000e,inset 0 -10px 20px #000c}
+.belt{position:absolute;left:0;top:50%;display:flex;align-items:center;transform:translateY(-50%);animation:run var(--dur,60s) linear infinite;will-change:transform}
+.deck:nth-child(even) .belt{animation-direction:reverse}
+@keyframes run{to{transform:translate(-50%,-50%)}}
+.copy{flex:none;width:var(--copyW);aspect-ratio:3/4;margin-right:calc(var(--copyW)*-.34);border:0;padding:0;cursor:pointer;
+  background:#f6f3ec center/cover no-repeat;transform:perspective(900px) rotateY(-32deg);transform-origin:left center;
+  box-shadow:-14px 0 22px #0009,inset 1px 0 0 #fff6;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;position:relative}
+.copy:hover,.copy:focus-visible{transform:perspective(900px) rotateY(-8deg) translateY(-6%) scale(1.06);z-index:2;outline:none;filter:brightness(1.08)}
+.copy.nda::after{content:"CONFIDENCIAL";position:absolute;left:-12%;right:-12%;top:46%;padding:6px 0;text-align:center;
+  font:700 calc(var(--copyW)*.075)/1 "Inter Tight",sans-serif;letter-spacing:.14em;white-space:nowrap;overflow:hidden;color:#f6f3ec;background:#141210;transform:rotate(-9deg);box-shadow:0 2px 6px #0006}
+/* trilhos de metal na frente de cada andar */
+.rail{position:absolute;left:0;right:0;height:clamp(26px,3.6vh,38px);z-index:2;
+  background:linear-gradient(180deg,#8c8a85,#d9d6cf 18%,#a3a09a 46%,#5d5b57 80%,#2b2a28);box-shadow:0 10px 24px #000b}
+.rail::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#2b2a28 0 3px,#bdbab3 4px,transparent 5px) 0 50%/180px 100% repeat-x;opacity:.8}
+.rail.t{top:12%}.rail.b{top:80%}
+.rods{position:absolute;left:0;right:0;top:30%;height:40%;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 23%,#c9c6bf55 23% calc(23% + 2px),transparent calc(23% + 2px) 31%)}
+.deck .belt,.deck .rail{transition:filter .5s}
+.deck:not(.on) .belt{filter:brightness(.42) saturate(.7)}
+/* legenda do andar em foco, fixa na tela */
+.hud{position:fixed;left:clamp(20px,5vw,64px);bottom:clamp(24px,6vh,56px);z-index:10;pointer-events:none}
+.hud .n{font:500 13px/1 "Inter Tight";letter-spacing:.14em;text-transform:uppercase;color:#a49d92;margin-bottom:10px}
+.hud .t{font:700 clamp(34px,6vw,72px)/.95 "Inter Tight";letter-spacing:-.05em}
+.hud .h{margin-top:12px;font:400 15px/1.4 "Inter Tight";color:#b9b2a7}
+.hud>*{transition:opacity .35s,transform .35s}.hud.sw>*{opacity:0;transform:translateY(8px)}
+.top{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,64px);font:500 15px/1 "Inter Tight"}
+.top small{color:#a49d92;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.intro,.end{position:fixed;left:0;right:0;text-align:center;z-index:10;pointer-events:none;transition:opacity .5s}
+.intro{top:40%;font:500 15px/1.4 "Inter Tight";color:#d8d2c7}
+.intro b{display:block;font:700 clamp(40px,7vw,88px)/.95 "Inter Tight";letter-spacing:-.05em;color:var(--ink);margin-bottom:14px}
+.end{top:42%;font:700 clamp(34px,6vw,64px)/1 "Inter Tight";letter-spacing:-.04em;opacity:0}
+.end small{display:block;margin-top:14px;font:400 15px/1.4 "Inter Tight";letter-spacing:0;color:#b9b2a7}
+.toast{position:fixed;left:50%;bottom:28px;z-index:20;transform:translate(-50%,20px);opacity:0;background:#0a0908;border:1px solid #f2eee659;border-radius:12px;padding:12px 18px;font:400 14px/1.4 "Inter Tight";transition:.3s;pointer-events:none;max-width:calc(100vw - 40px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:700px){:root{--copyW:40vw;--rowH:50vh}.tray{top:14%;height:72%}.rail.t{top:8%}.rail.b{top:84%}}
+@media (prefers-reduced-motion:reduce){.belt{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><span>Mavi</span><small>Protótipo · tiragem</small></div>
+<div class="intro" id="intro"><b>Tiragem</b>Role para descer pela gráfica</div>
+<div class="end" id="end">Fim da tiragem.<small>Aqui entraria o Sobre mim</small></div>
+<div class="hud sw" id="hud"><div class="n" id="hn"></div><div class="t" id="ht"></div><div class="h">Clique em um exemplar para ler</div></div>
+<div class="toast" id="toast"></div>
+<div class="stage"><div class="machine" id="m"></div></div>
+<div id="scroll"></div>
+<script>
+const P=[
+ {t:['Domi'],s:'Inteligência artificial para automatizar a operação imobiliária',c:'QuintoAndar · 2026',nda:1},
+ {t:['Marketplace','QuintoAndar'],s:'Cadastro self-service que leva imobiliárias ao Marketplace em horas, ao invés de dias',c:'QuintoAndar · 2025–2026',nda:1},
+ {t:['LiveOps'],s:'Uma plataforma para escalar a estratégia de monetização dos jogos da Wildlife',c:'Wildlife Studios · 2021–2022'},
+ {t:['Immus'],s:'Assistente de IA para acolher e apoiar quem está se mudando de país',c:'Northwestern · 2025'}];
+const $=id=>document.getElementById(id),m=$('m');
+function wrap(x,s,max){const w=s.split(' '),o=[];let l='';w.forEach(p=>{const t=l?l+' '+p:p;if(x.measureText(t).width>max&&l){o.push(l);l=p}else l=t});if(l)o.push(l);return o}
+function cover(p){const w=384,h=512,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.fillStyle='#f6f3ec';x.fillRect(0,0,w,h);for(let k=0;k<2600;k++){x.fillStyle=`rgba(80,66,50,${Math.random()*.06})`;x.fillRect(Math.random()*w,Math.random()*h,1.2,1.2)}
+  const M=29,ink='#141210';x.fillStyle=ink;try{x.letterSpacing='-3.5px'}catch(e){}
+  let fs=76;x.font=`700 ${fs}px "Inter Tight"`;const lw=Math.max(...p.t.map(l=>x.measureText(l).width));if(lw>w-M*2){fs=Math.floor(fs*(w-M*2)/lw);x.font=`700 ${fs}px "Inter Tight"`}
+  p.t.forEach((l,k)=>x.fillText(l,M-2,M+fs*.82+k*fs*.88));try{x.letterSpacing='-.5px'}catch(e){}
+  let by=h-M;x.font='500 11px "Inter Tight"';x.fillStyle='#6b6257';x.fillText(p.c,M,by);
+  x.fillStyle=ink;x.font='500 22px "Inter Tight"';const sub=wrap(x,p.s,w-M*2);by-=30;sub.slice().reverse().forEach((l,k)=>x.fillText(l,M,by-k*25));
+  const g=x.createLinearGradient(0,0,24,0);g.addColorStop(0,'rgba(0,0,0,.22)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,24,h);
+  return c.toDataURL('image/jpeg',.86)}
+function strut(left,rot){const s=document.createElement('div');s.className='strut';s.style.left=left;s.style.transform=`rotate(${rot}deg)`;m.appendChild(s)}
+let decks=[];
+document.fonts.load('700 40px "Inter Tight"').then(()=>document.fonts.load('500 20px "Inter Tight"')).catch(()=>{}).finally(()=>{
+  P.forEach((p,i)=>{const url=cover(p),d=document.createElement('section');d.className='deck';
+    const n=18;let html='';for(let k=0;k<n*2;k++)html+=`<button class="copy${p.nda?' nda':''}" style="background-image:url(${url})" aria-label="${p.t.join(' ')}" data-i="${i}"></button>`;
+    d.innerHTML=`<div class="tray"><div class="belt" style="--dur:${70+i*12}s">${html}</div></div><div class="rods"></div><div class="rail t"></div><div class="rail b"></div>`;
+    m.appendChild(d);decks.push(d)});
+  strut('31%',-8);strut('64%',-8);
+  frame()});
+m.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const p=P[b.dataset.i];
+  const t=$('toast');t.textContent=`Na versão final, aqui abre a revista de ${p.t.join(' ')}${p.nda?' (com a tela de senha)':''}.`;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)});
+let cur=-1,lastY=scrollY,blur=0;
+function frame(){
+  const max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+  const rowH=decks[0]?decks[0].offsetHeight:400,total=rowH*P.length;
+  // desce pela máquina: começa com o 1º andar abaixo do meio e termina com o último acima
+  const y=innerHeight*.62-p*(total+innerHeight*.15);m.style.setProperty('--y',y+'px');
+  const centerRow=(innerHeight*.45-y)/rowH-.5;let a=Math.round(centerRow);
+  const inside=centerRow>-.6&&centerRow<P.length-.4;if(!inside)a=-1;
+  if(a!==cur){cur=a;decks.forEach((d,k)=>d.classList.toggle('on',k===a));const h=$('hud');h.classList.add('sw');
+    if(a>=0)setTimeout(()=>{if(cur!==a)return;$('hn').textContent=`${String(a+1).padStart(2,'0')} / 0${P.length}${P[a].nda?' · NDA':''}`;$('ht').textContent=P[a].t.join(' ');h.classList.remove('sw')},180)}
+  $('intro').style.opacity=Math.max(0,1-p*9);$('end').style.opacity=Math.max(0,(p-.9)*10);
+  // borrão de movimento proporcional à velocidade da rolagem
+  const v=Math.abs(scrollY-lastY);lastY=scrollY;blur+=(Math.min(v/18,4)-blur)*.25;
+  decks.forEach(d=>{const b=d.firstChild.firstChild;b.style.filter=blur>.15?`blur(0 ${blur}px)`:'';b.style.filter=blur>.15?`blur(${blur.toFixed(2)}px)`:''});
+  requestAnimationFrame(frame)}
+</script>
+</body>
+</html>
