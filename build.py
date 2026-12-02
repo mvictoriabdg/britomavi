@@ -61,6 +61,7 @@ html=html.replace("{sun:'immus/sun.png',star:'immus/star.png',sparkle:'immus/spa
 import sys
 assert html.count('window.IMMUS_IMG')>=3, html.count('window.IMMUS_IMG')
 for n in ['travel','design','walks','me']:html=html.replace('imgs/%s.jpg'%n,uri(S+'/imgs/%s.jpg'%n,'image/jpeg'))
+html=html.replace('imgs/bunny.webp',uri(S+'/imgs/bunny.webp','image/webp'))
 for f in os.listdir(S+'/tools'):html=html.replace('tools/'+f,uri(S+'/tools/'+f,'image/png'))
 TN=['figma','cursor','chatgpt','ae','wildlife','claude','unbounce','hubspot','northwestern']
 html=html.replace("'tools/'+k.slice(2)+'.png'",'('+json.dumps({n:uri(S+'/tools/%s.png'%n,'image/png') for n in TN})+')[k.slice(2)]')
